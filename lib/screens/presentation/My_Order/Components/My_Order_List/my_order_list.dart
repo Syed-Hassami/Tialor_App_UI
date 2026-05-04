@@ -1,0 +1,137 @@
+// import 'package:flutter/material.dart';
+// import 'package:flutter_screenutil/flutter_screenutil.dart';
+// import 'package:google_fonts/google_fonts.dart';
+// import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
+
+// class MyOrderList extends StatefulWidget {
+//   const MyOrderList({super.key, required this.onPressed});
+//   final VoidCallback onPressed;
+
+//   @override
+//   State<StatefulWidget> createState() => _MyOrderList();
+// }
+
+// class _MyOrderList extends State<MyOrderList> {
+//   @override
+//   Widget build(BuildContext context) {
+//     return Padding(
+//       padding: EdgeInsets.all(8.0),
+//       child: Dismissible(
+//         key: ValueKey(items),
+//         direction: DismissDirection.endToStart,
+//         confirmDismiss: (direction) async {
+//           return false;
+//         },
+//         background: Container(
+//           margin: EdgeInsets.only(left: 10.w, bottom: 15.h),
+//           alignment: Alignment.centerRight,
+//           child: Container(
+//             height: 110.h,
+//             width: 60.w,
+//             decoration: BoxDecoration(
+//               borderRadius: BorderRadius.circular(20.r),
+//               color: Appcolors.lightcolorstheme.secondary,
+//             ),
+//             child: IconButton(
+//               onPressed: () {
+//                 setState(() {
+//                   items.remove(items);
+//                 });
+//               },
+//               icon: Icon(
+//                 Icons.delete_outlined,
+//                 color: Appcolors.lightcolorstheme.onSecondary,
+//                 size: 30,
+//               ),
+//             ),
+//           ),
+//         ),
+//         child: Padding(
+//           padding: EdgeInsets.only(left: 20.w, bottom: 15.h),
+//           child: Container(
+//             height: 110.h,
+//             decoration: BoxDecoration(
+//               color: Appcolors.lightcolorstheme.onSecondary,
+//               borderRadius: BorderRadius.circular(20.r),
+//               border: Border(
+//                 top: BorderSide(color: Appcolors.lightcolorstheme.secondary),
+//               ),
+//               boxShadow: [
+//                 BoxShadow(
+//                   blurRadius: 2,
+//                   spreadRadius: 0.5,
+//                   offset: Offset(0, 2),
+//                   color: Colors.grey,
+//                 ),
+//               ],
+//             ),
+//             child: Row(
+//               children: [
+//                 Padding(
+//                   padding: EdgeInsets.all(8.0),
+//                   child: Image.asset(
+//                     'assets/myoder01.png',
+//                     width: 90.w,
+//                     fit: BoxFit.cover,
+//                   ),
+//                 ),
+//                 Column(
+//                   mainAxisAlignment: MainAxisAlignment.center,
+//                   crossAxisAlignment: CrossAxisAlignment.start,
+//                   children: [
+//                     Text(
+//                       'Batik Furry Tunik Sakura',
+//                       style: GoogleFonts.titilliumWeb(
+//                         fontWeight: FontWeight.bold,
+//                         fontSize: 20.sp,
+//                       ),
+//                     ),
+//                     Text(
+//                       'Rp 170.000',
+//                       style: GoogleFonts.poppins(
+//                         fontWeight: FontWeight.w500,
+//                         fontSize: 14.sp,
+//                         color: Colors.deepOrangeAccent,
+//                       ),
+//                     ),
+//                     Row(
+//                       // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//                       children: [
+//                         Text(
+//                           'Edit',
+//                           style: GoogleFonts.poppins(
+//                             fontWeight: FontWeight.w500,
+//                             fontSize: 12.sp,
+//                           ),
+//                         ),
+//                         SizedBox(width: 140.w),
+//                         Container(
+//                           height: 30.h,
+//                           width: 70.w,
+//                           decoration: BoxDecoration(
+//                             borderRadius: BorderRadius.circular(50.r),
+//                             color: const Color.fromARGB(235, 244, 173, 59),
+//                           ),
+//                           child: Row(
+//                             mainAxisAlignment: MainAxisAlignment.center,
+//                             children: [
+//                               Icon(Icons.indeterminate_check_box_outlined),
+//                               SizedBox(width: 5.w),
+//                               Text('1'),
+//                               SizedBox(width: 5.w),
+//                               Icon(Icons.add_box_outlined),
+//                             ],
+//                           ),
+//                         ),
+//                       ],
+//                     ),
+//                   ],
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+// }
