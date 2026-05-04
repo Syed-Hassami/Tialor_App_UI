@@ -18,7 +18,7 @@ class _ConStackState extends State<ConStack> {
       children: [
         Container(
           clipBehavior: Clip.none,
-          height: 130.h,
+          height: 120.h,
           width: 500.w,
           decoration: BoxDecoration(
             color: Appcolors.lightcolorstheme.primary,

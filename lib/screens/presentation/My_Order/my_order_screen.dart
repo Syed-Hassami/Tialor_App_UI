@@ -16,6 +16,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
   @override
   Widget build(BuildContext contex) {
     return Scaffold(
+      backgroundColor: Appcolors.lightcolorstheme.onSecondary,
       appBar: AppBar(
         backgroundColor: Appcolors.lightcolorstheme.primary,
         leading: InkWell(
@@ -37,7 +38,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
       body: Column(
         children: [
           Container(
-            height: 150.h,
+            height: 130.h,
             decoration: BoxDecoration(
               color: Appcolors.lightcolorstheme.primary,
               borderRadius: BorderRadius.only(
@@ -45,7 +46,10 @@ class _MyOrderScreen extends State<MyOrderScreen> {
                 bottomRight: Radius.circular(50.r),
               ),
             ),
-            child: Image.asset('assets/progress.png'),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Image.asset('assets/progress.png'),
+            ),
           ),
           Expanded(
             child: ListView.builder(
@@ -55,6 +59,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
               },
             ),
           ),
+          SizedBox(height: 20.h),
           SizedBox(
             width: 250.w,
             child: Divider(

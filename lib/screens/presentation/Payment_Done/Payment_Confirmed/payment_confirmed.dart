@@ -16,12 +16,24 @@ class _PaymentConfirmed extends State<PaymentConfirmed> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Appcolors.lightcolorstheme.primary,
+        leading: Image.asset('assets/arrow.png'),
+        centerTitle: true,
+        title: Text(
+          'Confirmed',
+          style: GoogleFonts.poppins(
+            fontWeight: FontWeight.w600,
+            fontSize: 15.sp,
+          ),
+        ),
+      ),
       backgroundColor: Appcolors.lightcolorstheme.primary,
       body: Center(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 30.w),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Image.asset(
                 'assets/checkicon.png',
@@ -175,7 +187,7 @@ class _PaymentConfirmed extends State<PaymentConfirmed> {
                   ),
                 ),
               ),
-              SizedBox(height: 50.h),
+              SizedBox(height: 30.h),
               Text(
                 'A receipt will be sent directly to the email',
                 style: GoogleFonts.poppins(
@@ -183,7 +195,7 @@ class _PaymentConfirmed extends State<PaymentConfirmed> {
                   fontSize: 14.sp,
                 ),
               ),
-              SizedBox(height: 100.h),
+              SizedBox(height: 70.h),
               CommonButton(ontap: () {}, text: 'Review'),
               SizedBox(height: 10.h),
               DoneButton(
@@ -195,6 +207,7 @@ class _PaymentConfirmed extends State<PaymentConfirmed> {
                 },
                 text: 'Done',
               ),
+              SizedBox(height: 10.h),
             ],
           ),
         ),

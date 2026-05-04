@@ -60,6 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     ];
     return Scaffold(
+      backgroundColor: Appcolors.lightcolorstheme.onSecondary,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: Appcolors.lightcolorstheme.primary,
