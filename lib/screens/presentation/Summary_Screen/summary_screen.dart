@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/screens/data/Resources/Comman_Button/comman_button.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
+import 'package:tailor_app/screens/data/Resources/Price_&_Divider/price_divider.dart';
 import 'package:tailor_app/screens/presentation/Payment_Screen/payment_screen.dart';
 
 class SummaryScreen extends StatefulWidget {
@@ -242,36 +243,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
             ),
           ),
           SizedBox(height: 330),
-          Column(
-            children: [
-              SizedBox(
-                width: 300,
-                child: Divider(
-                  thickness: 2.w,
-                  color: Appcolors.lightcolorstheme.secondary,
-                ),
-              ),
-              SizedBox(height: 5.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Text(
-                    'Total',
-                    style: GoogleFonts.titilliumWeb(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 17.sp,
-                    ),
-                  ),
-                  Text(
-                    'Rp 693.988',
-                    style: GoogleFonts.titilliumWeb(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14.sp,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: PriceDivider(),
           ),
           SizedBox(height: 30.h),
           CommonButton(

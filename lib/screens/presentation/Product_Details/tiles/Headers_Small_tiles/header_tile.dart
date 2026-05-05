@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:tailor_app/screens/presentation/Product_Details/tiles/plus_minus_container/minus_container.dart';
-import 'package:tailor_app/screens/presentation/Product_Details/tiles/plus_minus_container/plus_container.dart';
+import 'package:tailor_app/screens/data/Resources/plus_minus_container/minus_container.dart';
+import 'package:tailor_app/screens/data/Resources/plus_minus_container/plus_container.dart';
 
 class HeaderSmallTies extends StatelessWidget {
   const HeaderSmallTies({super.key});

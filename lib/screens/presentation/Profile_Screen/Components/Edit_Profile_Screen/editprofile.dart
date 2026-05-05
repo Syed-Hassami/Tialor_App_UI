@@ -39,6 +39,7 @@ class _EditprofileScreenState extends State<EditprofileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Appcolors.lightcolorstheme.onSecondary,
       appBar: AppBar(
         backgroundColor: Appcolors.lightcolorstheme.primary,
         leading: InkWell(
@@ -106,13 +107,13 @@ class _EditprofileScreenState extends State<EditprofileScreen> {
                             clipBehavior: Clip.none,
                             children: [
                               Container(
-                                height: 80.h,
+                                height: 90.h,
                                 decoration: BoxDecoration(
                                   color: Appcolors.lightcolorstheme.primary,
                                 ),
                               ),
                               Positioned(
-                                top: 30.h,
+                                top: 20.h,
                                 left: 0.w,
                                 right: 0.w,
                                 child: Center(
@@ -163,7 +164,7 @@ class _EditprofileScreenState extends State<EditprofileScreen> {
                         );
                       },
                       child: SizedBox(
-                        height: 40.h,
+                        height: 20.h,
                         width: 120.w,
 
                         child: Center(
@@ -181,7 +182,6 @@ class _EditprofileScreenState extends State<EditprofileScreen> {
                 );
               },
             ),
-
             SizedBox(height: 30.h),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 30),
@@ -227,7 +227,7 @@ class _EditprofileScreenState extends State<EditprofileScreen> {
                   ),
                   SizedBox(height: 5.h),
                   ProfileTextfield(hint: 'Password'),
-                  SizedBox(height: 30),
+                  SizedBox(height: 50),
                   CommonButton(ontap: () {}, text: 'Update'),
                 ],
               ),

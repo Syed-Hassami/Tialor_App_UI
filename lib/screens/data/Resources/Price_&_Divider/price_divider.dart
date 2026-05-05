@@ -15,35 +15,32 @@ class _PriceDivider extends State<PriceDivider> {
     return Column(
       children: [
         SizedBox(
-          width: 250.w,
+          width: 260.w,
           child: Divider(
             thickness: 2,
             color: Appcolors.lightcolorstheme.secondary,
           ),
         ),
         SizedBox(height: 5.h),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 35.w),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Total price',
-                style: GoogleFonts.titilliumWeb(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16.sp,
-                ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Total price',
+              style: GoogleFonts.titilliumWeb(
+                fontWeight: FontWeight.bold,
+                fontSize: 16.sp,
               ),
-              Text(
-                'Rp 690.000',
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14.sp,
-                  color: Appcolors.lightcolorstheme.secondary,
-                ),
+            ),
+            Text(
+              'Rp 690.000',
+              style: GoogleFonts.poppins(
+                fontWeight: FontWeight.bold,
+                fontSize: 14.sp,
+                color: Appcolors.lightcolorstheme.secondary,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ],
     );

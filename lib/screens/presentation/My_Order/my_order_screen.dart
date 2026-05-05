@@ -3,9 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/screens/data/Resources/Comman_Button/comman_button.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
-import 'package:tailor_app/screens/presentation/My_Order/tiles/Price_&_Divider/price_divider.dart';
-import 'package:tailor_app/screens/presentation/Product_Details/tiles/plus_minus_container/minus_container.dart';
-import 'package:tailor_app/screens/presentation/Product_Details/tiles/plus_minus_container/plus_container.dart';
+import 'package:tailor_app/screens/data/Resources/Price_&_Divider/price_divider.dart';
+import 'package:tailor_app/screens/data/Resources/plus_minus_container/minus_container.dart';
+import 'package:tailor_app/screens/data/Resources/plus_minus_container/plus_container.dart';
 import 'package:tailor_app/screens/presentation/Summary_Screen/summary_screen.dart';
 
 class MyOrderScreen extends StatefulWidget {
@@ -63,19 +63,19 @@ class _MyOrderScreen extends State<MyOrderScreen> {
             ),
           ),
           SizedBox(height: 20.h),
-          PriceDivider(),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: PriceDivider(),
+          ),
           SizedBox(height: 30.h),
-          SizedBox(
-            width: 310.w,
-            child: CommonButton(
-              ontap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => SummaryScreen()),
-                );
-              },
-              text: 'Order',
-            ),
+          CommonButton(
+            ontap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => SummaryScreen()),
+              );
+            },
+            text: 'Order',
           ),
           SizedBox(height: 20.h),
         ],
@@ -120,7 +120,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
         child: Padding(
           padding: EdgeInsets.only(left: 20.w, bottom: 15.h),
           child: Container(
-            height: 110.h,
+            height: 100.h,
             decoration: BoxDecoration(
               color: Appcolors.lightcolorstheme.onSecondary,
               borderRadius: BorderRadius.circular(20.r),
@@ -142,7 +142,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
                   padding: EdgeInsets.all(8.0),
                   child: Image.asset(
                     'assets/myoder01.png',
-                    width: 90.w,
+                    width: 80.w,
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -154,7 +154,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
                       'Batik Furry Tunik Sakura',
                       style: GoogleFonts.titilliumWeb(
                         fontWeight: FontWeight.bold,
-                        fontSize: 20.sp,
+                        fontSize: 17.sp,
                       ),
                     ),
                     Text(

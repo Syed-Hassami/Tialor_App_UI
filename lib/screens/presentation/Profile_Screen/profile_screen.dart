@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:tailor_app/screens/data/Buttom_Nav_Bar/buttomnavbar.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/screens/presentation/Profile_Screen/tiles/Profile_Edit_Button/profile_edit_button.dart';
 
@@ -15,9 +16,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Appcolors.lightcolorstheme.onSecondary,
       appBar: AppBar(
         backgroundColor: Appcolors.lightcolorstheme.primary,
         automaticallyImplyLeading: false,
+        leading: InkWell(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => ButtomNavBar()),
+            );
+          },
+          child: Image.asset('assets/arrow.png'),
+        ),
         title: Text(
           'Profile',
           style: GoogleFonts.poppins(
@@ -29,7 +40,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         centerTitle: true,
         actions: [
           Image.asset(
-            'assets/profileshare.png',
+            'assets/notifications.png',
             width: 25.w,
             fit: BoxFit.cover,
           ),
@@ -68,7 +79,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   height: 50.h,
                   width: 500.w,
                   decoration: BoxDecoration(
-                    color: const Color.fromARGB(255, 218, 210, 210),
+                    color: const Color.fromARGB(181, 244, 244, 244),
                   ),
                   child: Padding(
                     padding: EdgeInsets.symmetric(
@@ -133,7 +144,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   height: 50.h,
                   width: 500.w,
                   decoration: BoxDecoration(
-                    color: const Color.fromARGB(255, 218, 210, 210),
+                    color: const Color.fromARGB(181, 244, 244, 244),
                   ),
                   child: Padding(
                     padding: EdgeInsets.symmetric(
@@ -183,7 +194,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   height: 50.h,
                   width: 500.w,
                   decoration: BoxDecoration(
-                    color: const Color.fromARGB(255, 218, 210, 210),
+                    color: const Color.fromARGB(181, 244, 244, 244),
                   ),
                   child: Padding(
                     padding: EdgeInsets.symmetric(

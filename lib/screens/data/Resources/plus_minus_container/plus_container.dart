@@ -20,7 +20,24 @@ class _PlusMinusContainer extends State<PlusContainer> {
             border: Border.all(color: Appcolors.lightcolorstheme.surface),
             borderRadius: BorderRadius.circular(50.r),
           ),
-          child: Icon(Icons.add, size: 12),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(
+                height: 3,
+                width: 10,
+                color: Appcolors.lightcolorstheme.surface,
+              ),
+              Transform.rotate(
+                angle: 1.57,
+                child: Container(
+                  height: 3,
+                  width: 7,
+                  color: Appcolors.lightcolorstheme.surface,
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );

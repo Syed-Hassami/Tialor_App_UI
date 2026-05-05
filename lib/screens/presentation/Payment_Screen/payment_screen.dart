@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/screens/data/Resources/Comman_Button/comman_button.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
+import 'package:tailor_app/screens/data/Resources/Price_&_Divider/price_divider.dart';
 import 'package:tailor_app/screens/presentation/Payment_Done/payment_done.dart';
 import 'package:tailor_app/screens/presentation/Payment_Screen/Components/Calender_CVV_textfield/calender_cvv.dart';
 import 'package:tailor_app/screens/presentation/Payment_Screen/Components/Payments_Detials/payments_detials.dart';
@@ -147,33 +148,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     ],
                   ),
                   SizedBox(height: 20.h),
-                  SizedBox(
-                    width: 250.w,
-                    child: Divider(
-                      thickness: 2,
-                      color: Appcolors.lightcolorstheme.secondary,
-                    ),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Total price',
-                        style: GoogleFonts.titilliumWeb(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16.sp,
-                        ),
-                      ),
-                      Text(
-                        'Rp 693.988',
-                        style: GoogleFonts.titilliumWeb(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14.sp,
-                          color: Appcolors.lightcolorstheme.secondary,
-                        ),
-                      ),
-                    ],
-                  ),
+                  PriceDivider(),
                   SizedBox(height: 20.h),
                   CommonButton(
                     ontap: () {
