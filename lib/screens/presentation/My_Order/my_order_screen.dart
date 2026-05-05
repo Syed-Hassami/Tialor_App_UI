@@ -109,11 +109,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
                   items.remove(items);
                 });
               },
-              icon: Icon(
-                Icons.delete_outlined,
-                color: Appcolors.lightcolorstheme.onSecondary,
-                size: 30,
-              ),
+              icon: Image.asset('assets/deleteicon.png'),
             ),
           ),
         ),
