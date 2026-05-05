@@ -18,7 +18,7 @@ class DesignListScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 190,
-      width: 130,
+      width: 120,
       decoration: BoxDecoration(
         color: Appcolors.lightcolorstheme.secondary,
         borderRadius: BorderRadius.circular(25.r),

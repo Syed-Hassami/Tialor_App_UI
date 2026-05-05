@@ -17,7 +17,7 @@ class _SignUptextfieldState extends State<SignUptextfield> {
     return Container(
       width: 350,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(6.r),
         boxShadow: [
           BoxShadow(
             color: Appcolors.lightcolorstheme.onPrimaryContainer,

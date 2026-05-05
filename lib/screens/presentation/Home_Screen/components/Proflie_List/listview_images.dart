@@ -18,7 +18,7 @@ class ListviewDataSreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 200.h,
-      width: 130.w,
+      width: 120.w,
       decoration: BoxDecoration(
         color: Appcolors.lightcolorstheme.secondary,
         borderRadius: BorderRadius.circular(10.r),

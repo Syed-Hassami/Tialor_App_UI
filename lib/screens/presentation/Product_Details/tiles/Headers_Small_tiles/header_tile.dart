@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:tailor_app/screens/presentation/Product_Details/tiles/plus_minus_container/minus_container.dart';
+import 'package:tailor_app/screens/presentation/Product_Details/tiles/plus_minus_container/plus_container.dart';
 
 class HeaderSmallTies extends StatelessWidget {
   const HeaderSmallTies({super.key});
@@ -14,14 +16,14 @@ class HeaderSmallTies extends StatelessWidget {
           'Batik Furry Tunik Sakura',
           style: GoogleFonts.titilliumWeb(
             fontWeight: FontWeight.bold,
-            fontSize: 16.sp,
+            fontSize: 15.sp,
           ),
         ),
         Text(
           'Rp 170.000',
           style: GoogleFonts.titilliumWeb(
             fontWeight: FontWeight.bold,
-            fontSize: 16.sp,
+            fontSize: 15.sp,
           ),
         ),
         Row(
@@ -46,15 +48,15 @@ class HeaderSmallTies extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Icon(Icons.indeterminate_check_box_outlined, size: 14.sp),
+            MinusContainer(),
             Text(
               ' 1 ',
               style: GoogleFonts.titilliumWeb(
                 fontWeight: FontWeight.w500,
-                fontSize: 11.sp,
+                fontSize: 12.sp,
               ),
             ),
-            Icon(Icons.add_circle_outline, size: 14.sp),
+            PlusContainer(),
           ],
         ),
       ],

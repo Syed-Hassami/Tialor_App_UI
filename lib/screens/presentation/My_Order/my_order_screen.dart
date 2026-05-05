@@ -3,6 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/screens/data/Resources/Comman_Button/comman_button.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
+import 'package:tailor_app/screens/presentation/My_Order/tiles/Price_&_Divider/price_divider.dart';
+import 'package:tailor_app/screens/presentation/Product_Details/tiles/plus_minus_container/minus_container.dart';
+import 'package:tailor_app/screens/presentation/Product_Details/tiles/plus_minus_container/plus_container.dart';
 import 'package:tailor_app/screens/presentation/Summary_Screen/summary_screen.dart';
 
 class MyOrderScreen extends StatefulWidget {
@@ -38,7 +41,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
       body: Column(
         children: [
           Container(
-            height: 130.h,
+            height: 120.h,
             decoration: BoxDecoration(
               color: Appcolors.lightcolorstheme.primary,
               borderRadius: BorderRadius.only(
@@ -60,46 +63,19 @@ class _MyOrderScreen extends State<MyOrderScreen> {
             ),
           ),
           SizedBox(height: 20.h),
-          SizedBox(
-            width: 250.w,
-            child: Divider(
-              thickness: 2,
-              color: Appcolors.lightcolorstheme.secondary,
-            ),
-          ),
-          SizedBox(height: 20.h),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Total price',
-                  style: GoogleFonts.titilliumWeb(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16.sp,
-                  ),
-                ),
-                Text(
-                  'Rp 690.000',
-                  style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14.sp,
-                    color: Appcolors.lightcolorstheme.secondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          PriceDivider(),
           SizedBox(height: 30.h),
-          CommonButton(
-            ontap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => SummaryScreen()),
-              );
-            },
-            text: 'Order',
+          SizedBox(
+            width: 310.w,
+            child: CommonButton(
+              ontap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => SummaryScreen()),
+                );
+              },
+              text: 'Order',
+            ),
           ),
           SizedBox(height: 20.h),
         ],
@@ -110,7 +86,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
   //here i create a separate widget for order list
   Widget myorderlist() {
     return Padding(
-      padding: EdgeInsets.all(8.0),
+      padding: EdgeInsets.only(right: 20.w),
       child: Dismissible(
         key: ValueKey(items),
         direction: DismissDirection.endToStart,
@@ -190,7 +166,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
                       ),
                     ),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
                           'Edit',
@@ -199,10 +175,10 @@ class _MyOrderScreen extends State<MyOrderScreen> {
                             fontSize: 12.sp,
                           ),
                         ),
-                        SizedBox(width: 125.w),
+                        SizedBox(width: 135.w),
                         Container(
                           height: 30.h,
-                          width: 70.w,
+                          width: 60.w,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(50.r),
                             color: const Color.fromARGB(235, 244, 173, 59),
@@ -210,11 +186,11 @@ class _MyOrderScreen extends State<MyOrderScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.indeterminate_check_box_outlined),
+                              MinusContainer(),
                               SizedBox(width: 5.w),
                               Text('1'),
                               SizedBox(width: 5.w),
-                              Icon(Icons.add_box_outlined),
+                              PlusContainer(),
                             ],
                           ),
                         ),

@@ -3,14 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
 
-class Maincontainer extends StatefulWidget {
-  const Maincontainer({super.key});
+class ClienHeadercontainer extends StatefulWidget {
+  const ClienHeadercontainer({super.key});
 
   @override
-  State<Maincontainer> createState() => _MaincontainerState();
+  State<ClienHeadercontainer> createState() => _ClienHeadercontainerState();
 }
 
-class _MaincontainerState extends State<Maincontainer> {
+class _ClienHeadercontainerState extends State<ClienHeadercontainer> {
   @override
   Widget build(BuildContext context) {
     return Container(

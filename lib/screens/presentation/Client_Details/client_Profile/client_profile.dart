@@ -5,9 +5,9 @@ import 'package:tailor_app/screens/Domain/models/Client_Screen_Model/client_scre
 import 'package:tailor_app/screens/data/Resources/Comman_Button/comman_button.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/screens/presentation/Client_Details/Components/Button_Tabs/tabs_screen.dart';
-import 'package:tailor_app/screens/presentation/Client_Details/Components/Rating_Star/rating_star.dart';
+import 'package:tailor_app/screens/presentation/Client_Details/Tiles/Rating_Star/rating_star.dart';
 import 'package:tailor_app/screens/presentation/My_Order/my_order_screen.dart';
-import 'package:tailor_app/screens/presentation/Product_Details/tiles/main_container/maincontainer.dart';
+import 'package:tailor_app/screens/presentation/Client_Details/Components/Client_Header_Con/clientheadercontainer.dart';
 import 'package:tailor_app/screens/presentation/Client_Details/Components/Listtiles/listtiles_screen.dart';
 
 class ClientProfileScreen extends StatefulWidget {
@@ -46,6 +46,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Appcolors.lightcolorstheme.onSecondary,
       appBar: AppBar(
         backgroundColor: Appcolors.lightcolorstheme.primary,
         leading: InkWell(
@@ -73,11 +74,45 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
         ],
       ),
 
+      floatingActionButton: Container(
+        height: 70.h,
+        width: 365.w,
+        decoration: BoxDecoration(
+          color: Appcolors.lightcolorstheme.onSecondary,
+          boxShadow: [
+            BoxShadow(
+              blurRadius: 3,
+              spreadRadius: 1,
+              blurStyle: BlurStyle.inner,
+              color: const Color.fromARGB(255, 184, 175, 175),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            SizedBox(width: 10.w),
+            Image.asset('assets/chat.png'),
+            SizedBox(width: 10.w),
+            SizedBox(
+              width: 300.w,
+              child: CommonButton(
+                ontap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => MyOrderScreen()),
+                  );
+                },
+                text: 'order',
+              ),
+            ),
+          ],
+        ),
+      ),
       body: SingleChildScrollView(
         scrollDirection: Axis.vertical,
         child: Column(
           children: [
-            Maincontainer(),
+            ClienHeadercontainer(),
             SizedBox(height: 20.h),
             Column(
               children: [
@@ -246,45 +281,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                     );
                   },
                 ),
-
-                SizedBox(height: 10.h),
-                Container(
-                  height: 70.h,
-                  width: 375.w,
-                  decoration: BoxDecoration(
-                    color: Appcolors.lightcolorstheme.onSecondary,
-                    boxShadow: [
-                      BoxShadow(
-                        blurRadius: 10,
-                        spreadRadius: 3,
-                        offset: Offset(5, 0),
-                        blurStyle: BlurStyle.inner,
-                        color: const Color.fromARGB(255, 184, 175, 175),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    children: [
-                      SizedBox(width: 10.w),
-                      Image.asset('assets/chat.png'),
-                      SizedBox(width: 10.w),
-                      SizedBox(
-                        width: 300.w,
-                        child: CommonButton(
-                          ontap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => MyOrderScreen(),
-                              ),
-                            );
-                          },
-                          text: 'order',
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                SizedBox(height: 100.h),
               ],
             ),
           ],
