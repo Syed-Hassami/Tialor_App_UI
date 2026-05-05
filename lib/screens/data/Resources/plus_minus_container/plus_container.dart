@@ -25,13 +25,13 @@ class _PlusMinusContainer extends State<PlusContainer> {
             children: [
               Container(
                 height: 3,
-                width: 10,
+                width: 7,
                 color: Appcolors.lightcolorstheme.surface,
               ),
               Transform.rotate(
                 angle: 1.57,
                 child: Container(
-                  height: 3,
+                  height: 2,
                   width: 7,
                   color: Appcolors.lightcolorstheme.surface,
                 ),
