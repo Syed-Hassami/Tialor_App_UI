@@ -25,6 +25,7 @@ class _PaymentConfirmed extends State<PaymentConfirmed> {
           style: GoogleFonts.poppins(
             fontWeight: FontWeight.w600,
             fontSize: 15.sp,
+            color: Appcolors.lightcolorstheme.secondary,
           ),
         ),
       ),

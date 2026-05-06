@@ -4,7 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/screens/data/Buttom_Nav_Bar/buttomnavbar.dart';
 import 'package:tailor_app/screens/data/Resources/Comman_Button/comman_button.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
-import 'package:tailor_app/screens/presentation/Client_Details/client_Profile/client_profile.dart';
+import 'package:tailor_app/screens/presentation/My_Order/my_order_screen.dart';
 import 'package:tailor_app/screens/presentation/Product_Details/components/Descrition_Tiles/description_tiles.dart';
 import 'package:tailor_app/screens/presentation/Product_Details/tiles/Headers_Small_tiles/header_tile.dart';
 
@@ -156,9 +156,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 ontap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                      builder: (context) => ClientProfileScreen(),
-                    ),
+                    MaterialPageRoute(builder: (context) => MyOrderScreen()),
                   );
                 },
                 text: 'order',

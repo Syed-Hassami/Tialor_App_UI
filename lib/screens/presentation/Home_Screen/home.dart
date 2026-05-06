@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/screens/Domain/profile_models/profile_model.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
+import 'package:tailor_app/screens/presentation/Client_Details/client_Profile/client_profile.dart';
 import 'package:tailor_app/screens/presentation/Home_Screen/components/Design_List/designlist.dart';
 import 'package:tailor_app/screens/presentation/Home_Screen/components/Proflie_List/listview_images.dart';
 import 'package:tailor_app/screens/presentation/Home_Screen/tiles/Stack_Container/con_stack.dart';
@@ -156,10 +157,20 @@ class _HomeScreenState extends State<HomeScreen> {
                       final item = items[index];
                       return Padding(
                         padding: EdgeInsets.only(right: 10),
-                        child: ListviewDataSreen(
-                          imagepath: item.image,
-                          text: item.title,
-                          rating: item.rating,
+                        child: InkWell(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ClientProfileScreen(),
+                              ),
+                            );
+                          },
+                          child: ListviewDataSreen(
+                            imagepath: item.image,
+                            text: item.title,
+                            rating: item.rating,
+                          ),
                         ),
                       );
                     },
