@@ -58,8 +58,8 @@ class _HeaderSmallTiesState extends State<HeaderSmallTies> {
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             MinusContainer(
-              onTap: () {
-                CartController.instance.decreaseItem(widget.item.text02);
+              ontap: () {
+                CartController.instance.decreaseItem(widget.item.id);
               },
             ),
             SizedBox(width: 3),

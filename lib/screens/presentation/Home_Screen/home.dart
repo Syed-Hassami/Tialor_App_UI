@@ -136,136 +136,138 @@ class _HomeScreenState extends State<HomeScreen> {
           SizedBox(width: 10.w),
         ],
       ),
-      body: SingleChildScrollView(
-        scrollDirection: Axis.vertical,
-        child: Column(
-          children: [
-            ConStack(),
-            SizedBox(height: 80.h),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15.w),
-              child: Column(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          scrollDirection: Axis.vertical,
+          child: Column(
+            children: [
+              ConStack(),
+              SizedBox(height: 80.h),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 15.w),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Penjahit Rekomendasi',
+                          style: GoogleFonts.titilliumWeb(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18.sp,
+                          ),
+                        ),
+                        Text(
+                          'Lihat Semua',
+                          style: GoogleFonts.titilliumWeb(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 12.sp,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 20.h),
+              Column(
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Penjahit Rekomendasi',
-                        style: GoogleFonts.titilliumWeb(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18.sp,
+                  SizedBox(
+                    height: 180.h,
+                    child: ListView.builder(
+                      padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
+                      scrollDirection: Axis.horizontal,
+                      itemCount: items.length,
+                      itemBuilder: (context, index) {
+                        final item = items[index];
+                        return Padding(
+                          padding: EdgeInsets.only(right: 10),
+                          child: InkWell(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      ClientProfileScreen(item: item),
+                                ),
+                              );
+                            },
+                            child: ListviewDataSreen(
+                              imagepath: item.image,
+                              text: item.title,
+                              rating: item.rating,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  SizedBox(height: 20.h),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 15.w),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Berita Terkini',
+                          style: GoogleFonts.titilliumWeb(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18.sp,
+                          ),
                         ),
-                      ),
-                      Text(
-                        'Lihat Semua',
-                        style: GoogleFonts.titilliumWeb(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 12.sp,
+                        Text(
+                          'Lihat Semua',
+                          style: GoogleFonts.titilliumWeb(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 12.sp,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 20.h),
+                  SizedBox(
+                    height: 180.h,
+                    child: ListView.builder(
+                      padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
+                      scrollDirection: Axis.horizontal,
+                      itemCount: item01.length,
+                      itemBuilder: (context, index) {
+                        final item = item01[index];
+                        return Padding(
+                          padding: EdgeInsets.only(right: 10),
+                          child: InkWell(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      ProductDetailsScreen(item: item),
+                                ),
+                              );
+                              // CartController.instance.addItem(
+                              //   CartItem(
+                              //     id: item.text02,
+                              //     name: item.title,
+                              //     image: item.image,
+                              //     price: 170.00,
+                              //   ),
+                              // );
+                            },
+                            child: DesignListScreen(
+                              imagepath: item.image,
+                              text01: item.title,
+                              text02: item.text02,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
                   ),
                 ],
               ),
-            ),
-            SizedBox(height: 20.h),
-            Column(
-              children: [
-                SizedBox(
-                  height: 180.h,
-                  child: ListView.builder(
-                    padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
-                    scrollDirection: Axis.horizontal,
-                    itemCount: items.length,
-                    itemBuilder: (context, index) {
-                      final item = items[index];
-                      return Padding(
-                        padding: EdgeInsets.only(right: 10),
-                        child: InkWell(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    ClientProfileScreen(item: item),
-                              ),
-                            );
-                          },
-                          child: ListviewDataSreen(
-                            imagepath: item.image,
-                            text: item.title,
-                            rating: item.rating,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                SizedBox(height: 20.h),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 15.w),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Berita Terkini',
-                        style: GoogleFonts.titilliumWeb(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18.sp,
-                        ),
-                      ),
-                      Text(
-                        'Lihat Semua',
-                        style: GoogleFonts.titilliumWeb(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 12.sp,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 20.h),
-                SizedBox(
-                  height: 180.h,
-                  child: ListView.builder(
-                    padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
-                    scrollDirection: Axis.horizontal,
-                    itemCount: item01.length,
-                    itemBuilder: (context, index) {
-                      final item = item01[index];
-                      return Padding(
-                        padding: EdgeInsets.only(right: 10),
-                        child: InkWell(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    ProductDetailsScreen(item: item),
-                              ),
-                            );
-                            // CartController.instance.addItem(
-                            //   CartItem(
-                            //     id: item.text02,
-                            //     name: item.title,
-                            //     image: item.image,
-                            //     price: 170.00,
-                            //   ),
-                            // );
-                          },
-                          child: DesignListScreen(
-                            imagepath: item.image,
-                            text01: item.title,
-                            text02: item.text02,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

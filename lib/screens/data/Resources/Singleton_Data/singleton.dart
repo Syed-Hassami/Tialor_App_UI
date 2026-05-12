@@ -6,15 +6,12 @@ class CartController {
 
   static final CartController instance = CartController._();
 
-  /// VALUE NOTIFIER use for notify value
   final ValueNotifier<List<CartItem>> cartItems = ValueNotifier([]);
 
-  /// ADD ITEM when click on pluscontainer
   void addItem(CartItem item) {
+    //for adding items
     final currentItems = [...cartItems.value];
-
     final index = currentItems.indexWhere((element) => element.id == item.id);
-
     if (index != -1) {
       currentItems[index].quantity++;
     } else {
@@ -23,8 +20,8 @@ class CartController {
     cartItems.value = currentItems;
   }
 
-  /// DECREASE ITEM when click on minuscontainer
   void decreaseItem(String id) {
+    //for decreasing quantity of an item
     final currentItems = [...cartItems.value];
     final index = currentItems.indexWhere((item) => item.id == id);
     if (index != -1) {
@@ -37,19 +34,24 @@ class CartController {
     cartItems.value = currentItems;
   }
 
-  /// REMOVE ITEM its for dismissible widget to remove item completly from cart
   void removeItem(String id) {
+    //remove item from cart
     final currentItems = [...cartItems.value];
     currentItems.removeWhere((item) => item.id == id);
     cartItems.value = currentItems;
   }
 
-  /// GET QUANTITY its for which number of item is clicked and how many time
   int getQuantity(String id) {
+    //how many time item is selected
     final index = cartItems.value.indexWhere((item) => item.id == id);
     if (index != -1) {
       return cartItems.value[index].quantity;
     }
     return 0;
+  }
+
+  /// this will multiple price with quantity
+  double get totalPrice {
+    return cartItems.value.fold(0.0, (sum, item) => sum + item.totalPrice);
   }
 }

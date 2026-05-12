@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:tailor_app/screens/data/Resources/Singleton_Data/singleton.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
 
 class PriceDivider extends StatefulWidget {
@@ -32,13 +33,18 @@ class _PriceDivider extends State<PriceDivider> {
                 fontSize: 16.sp,
               ),
             ),
-            Text(
-              'Rp 690.000',
-              style: GoogleFonts.poppins(
-                fontWeight: FontWeight.bold,
-                fontSize: 14.sp,
-                color: Appcolors.lightcolorstheme.secondary,
-              ),
+            ValueListenableBuilder(
+              builder: (context, cart, _) {
+                return Text(
+                  'Rp ${CartController.instance.totalPrice.toStringAsFixed(0)}',
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14.sp,
+                    color: Appcolors.lightcolorstheme.secondary,
+                  ),
+                );
+              },
+              valueListenable: CartController.instance.cartItems,
             ),
           ],
         ),

@@ -40,64 +40,71 @@ class _MyOrderScreen extends State<MyOrderScreen> {
           ),
         ),
       ),
-      body: Column(
-        children: [
-          Container(
-            height: 120.h,
-            decoration: BoxDecoration(
-              color: Appcolors.lightcolorstheme.primary,
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(50.r),
-                bottomRight: Radius.circular(50.r),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Container(
+              height: 120.h,
+              decoration: BoxDecoration(
+                color: Appcolors.lightcolorstheme.primary,
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(50.r),
+                  bottomRight: Radius.circular(50.r),
+                ),
+              ),
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: Image.asset('assets/progress.png'),
               ),
             ),
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: Image.asset('assets/progress.png'),
-            ),
-          ),
-          Expanded(
-            child: ValueListenableBuilder(
-              valueListenable: CartController.instance.cartItems,
-              builder: (context, cart, _) {
-                if (cart.isEmpty) {
-                  return Center(
-                    child: Text(
-                      'No item added yet!',
-                      style: GoogleFonts.poppins(
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.w500,
+            Expanded(
+              child: ValueListenableBuilder(
+                valueListenable: CartController.instance.cartItems,
+                builder: (context, cart, _) {
+                  if (cart.isEmpty) {
+                    return Center(
+                      child: Text(
+                        'No item added yet!',
+                        style: GoogleFonts.poppins(
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                    ),
+                    );
+                  }
+                  return ListView.builder(
+                    itemCount: cart.length,
+                    itemBuilder: (context, index) {
+                      final item = cart[index];
+                      return myorderlist(item);
+                    },
                   );
-                }
-                return ListView.builder(
-                  itemCount: cart.length,
-                  itemBuilder: (context, index) {
-                    final item = cart[index];
-                    return myorderlist(item);
-                  },
+                },
+              ),
+            ),
+            SizedBox(height: 20.h),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: PriceDivider(),
+            ),
+            SizedBox(height: 30.h),
+            CommonButton(
+              ontap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => SummaryScreen(
+                      cartItems: CartController.instance.cartItems.value,
+                      totalPrice: CartController.instance.totalPrice,
+                    ),
+                  ),
                 );
               },
+              text: 'Order',
             ),
-          ),
-          SizedBox(height: 20.h),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: PriceDivider(),
-          ),
-          SizedBox(height: 30.h),
-          CommonButton(
-            ontap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => SummaryScreen()),
-              );
-            },
-            text: 'Order',
-          ),
-          SizedBox(height: 20.h),
-        ],
+            SizedBox(height: 20.h),
+          ],
+        ),
       ),
     );
   }
@@ -155,7 +162,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
                     padding: EdgeInsets.all(8.0),
                     child: Image.asset(
                       item.image,
-                      width: 80.w,
+                      width: 70.w,
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -167,7 +174,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
                         item.name,
                         style: GoogleFonts.titilliumWeb(
                           fontWeight: FontWeight.bold,
-                          fontSize: 17.sp,
+                          fontSize: 15.sp,
                         ),
                       ),
                       Text(
@@ -188,9 +195,10 @@ class _MyOrderScreen extends State<MyOrderScreen> {
                               fontSize: 12.sp,
                             ),
                           ),
+                          SizedBox(width: 120.w),
                           Container(
-                            height: 30.h,
-                            width: 90.w,
+                            height: 25.h,
+                            width: 70.w,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(50.r),
                               color: const Color.fromARGB(235, 244, 173, 59),
@@ -199,7 +207,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 MinusContainer(
-                                  onTap: () {
+                                  ontap: () {
                                     CartController.instance.decreaseItem(
                                       //this logic will decrease number
                                       item.id,
