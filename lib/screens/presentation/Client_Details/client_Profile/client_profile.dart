@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:tailor_app/screens/Domain/models/Client_Screen_Model/client_screen_model.dart';
+import 'package:tailor_app/screens/Domain/profile_models/profile_model.dart';
 import 'package:tailor_app/screens/data/Resources/Comman_Button/comman_button.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/screens/presentation/Client_Details/Components/Button_Tabs/tabs_screen.dart';
@@ -11,8 +11,8 @@ import 'package:tailor_app/screens/presentation/Client_Details/Components/Client
 import 'package:tailor_app/screens/presentation/Client_Details/Components/Listtiles/listtiles_screen.dart';
 
 class ClientProfileScreen extends StatefulWidget {
-  const ClientProfileScreen({super.key});
-
+  const ClientProfileScreen({super.key, required this.item});
+  final ItemsModel item;
   @override
   State<ClientProfileScreen> createState() => _ClientProfileScreenState();
 }
@@ -21,27 +21,11 @@ ValueNotifier<int> onselect = ValueNotifier(0);
 
 class _ClientProfileScreenState extends State<ClientProfileScreen> {
   // final itemlist = [0];
-  List<ClientModel> itemlist = [
-    ClientModel(
-      text1: 'ATASAN',
-      text2: 'Oder 7-pengerjaan - 2 hari',
-      ontap: () {},
-    ),
-    ClientModel(
-      text1: 'BAWAHAN',
-      text2: 'Order 4 - pengerjaan ~ 2 hari',
-      ontap: () {},
-    ),
-    ClientModel(
-      text1: 'TERUSAN',
-      text2: 'Order 8 - pengerjaan ~ 2 hari',
-      ontap: () {},
-    ),
-    ClientModel(
-      text1: 'PERBAIKAN',
-      text2: 'Order 4 - pengerjaan ~ 2 hari',
-      ontap: () {},
-    ),
+  List itemlist = [
+    (text1: 'ATASAN', text2: 'Oder 7-pengerjaan - 2 hari', ontap: () {}),
+    (text1: 'BAWAHAN', text2: 'Order 4 - pengerjaan ~ 2 hari', ontap: () {}),
+    (text1: 'TERUSAN', text2: 'Order 8 - pengerjaan ~ 2 hari', ontap: () {}),
+    (text1: 'PERBAIKAN', text2: 'Order 4 - pengerjaan ~ 2 hari', ontap: () {}),
   ];
   @override
   Widget build(BuildContext context) {
@@ -70,7 +54,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
             width: 25.w,
             fit: BoxFit.cover,
           ),
-          SizedBox(width: 5.w),
+          SizedBox(width: 10.w),
         ],
       ),
 
@@ -112,7 +96,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
         scrollDirection: Axis.vertical,
         child: Column(
           children: [
-            ClienHeadercontainer(),
+            ClienHeadercontainer(item: widget.item),
             SizedBox(height: 20.h),
             Column(
               children: [

@@ -72,127 +72,125 @@ class _LoginScreenState extends State<LoginScreen> {
           SizedBox(width: 5.w),
         ],
       ),
-      body: Expanded(
-        child: SingleChildScrollView(
-          scrollDirection: Axis.vertical,
-          child: Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 5.w),
-                child: Stack(
-                  children: [
-                    Container(
-                      height: 170.h,
-                      decoration: BoxDecoration(
-                        image: DecorationImage(
-                          scale: 0.5,
-                          image: AssetImage('assets/machineImage.png'),
-                          fit: BoxFit.fitHeight,
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      right: 29,
-                      top: 90,
-                      child: RichText(
-                        text: TextSpan(
-                          children: [
-                            TextSpan(
-                              text: ' CallMe\n',
-                              style: GoogleFonts.abel(
-                                color: Colors.black,
-                                fontSize: 20.sp,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                            TextSpan(
-                              text: ' TAILOR',
-                              style: GoogleFonts.changaOne(
-                                color: Colors.black,
-                                fontSize: 30.sp,
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              LoginOption(notifier: selectedoption),
-              SizedBox(height: 30.h),
-              ValueListenableBuilder(
-                valueListenable: selectedoption,
-                builder: (context, value, child) {
-                  return value == 0 ? emialWidget() : phoneNumber();
-                },
-              ),
-              SizedBox(height: 15),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 10.h),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Expanded(child: Divider(thickness: 1.w)),
-                    Text(
-                      ' Or SignUp with ',
-                      style: GoogleFonts.outfit(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 12.sp,
-                        color: Colors.grey,
-                      ),
-                    ),
-                    Expanded(child: Divider(thickness: 1)),
-                  ],
-                ),
-              ),
-              SizedBox(height: 20.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+      body: SingleChildScrollView(
+        scrollDirection: Axis.vertical,
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 5.w),
+              child: Stack(
                 children: [
-                  Image.asset('assets/googlelogo.png'),
-                  Text(
-                    ' Google',
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14,
+                  Container(
+                    height: 170.h,
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        scale: 0.5,
+                        image: AssetImage('assets/machineImage.png'),
+                        fit: BoxFit.fitHeight,
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    right: 29,
+                    top: 90,
+                    child: RichText(
+                      text: TextSpan(
+                        children: [
+                          TextSpan(
+                            text: ' CallMe\n',
+                            style: GoogleFonts.abel(
+                              color: Colors.black,
+                              fontSize: 20.sp,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          TextSpan(
+                            text: ' TAILOR',
+                            style: GoogleFonts.changaOne(
+                              color: Colors.black,
+                              fontSize: 30.sp,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: 30.h),
-              Row(
+            ),
+            LoginOption(notifier: selectedoption),
+            SizedBox(height: 30.h),
+            ValueListenableBuilder(
+              valueListenable: selectedoption,
+              builder: (context, value, child) {
+                return value == 0 ? emialWidget() : phoneNumber();
+              },
+            ),
+            SizedBox(height: 15),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 10.h),
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  Expanded(child: Divider(thickness: 1.w)),
                   Text(
-                    'Do Not register yet ?',
+                    ' Or SignUp with ',
                     style: GoogleFonts.outfit(
                       fontWeight: FontWeight.w500,
-                      fontSize: 13,
+                      fontSize: 12.sp,
                       color: Colors.grey,
                     ),
                   ),
-                  InkWell(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => SignUpScreen()),
-                      );
-                    },
-                    child: Text(
-                      '  Create account',
-                      style: GoogleFonts.outfit(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
-                        color: Appcolors.lightcolorstheme.surface,
-                      ),
-                    ),
-                  ),
+                  Expanded(child: Divider(thickness: 1)),
                 ],
               ),
-            ],
-          ),
+            ),
+            SizedBox(height: 20.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset('assets/googlelogo.png'),
+                Text(
+                  ' Google',
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 30.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'Do Not register yet ?',
+                  style: GoogleFonts.outfit(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 13,
+                    color: Colors.grey,
+                  ),
+                ),
+                InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => SignUpScreen()),
+                    );
+                  },
+                  child: Text(
+                    '  Create account',
+                    style: GoogleFonts.outfit(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                      color: Appcolors.lightcolorstheme.surface,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

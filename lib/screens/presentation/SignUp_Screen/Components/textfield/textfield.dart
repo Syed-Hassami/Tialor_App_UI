@@ -38,7 +38,7 @@ class _SignUptextfieldState extends State<SignUptextfield> {
         ),
       ),
       child: TextField(
-        cursorColor: Colors.grey,
+        cursorColor: Appcolors.lightcolorstheme.surface,
         decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(horizontal: 5, vertical: 10),
           border: InputBorder.none,

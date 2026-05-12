@@ -50,6 +50,7 @@ class DesignListScreen extends StatelessWidget {
                 borderRadius: BorderRadius.vertical(
                   bottom: Radius.circular(10),
                 ),
+                border: Border.all(color: Colors.grey),
                 color: Colors.white,
               ),
               child: Column(
@@ -58,7 +59,7 @@ class DesignListScreen extends StatelessWidget {
                     text01,
                     style: GoogleFonts.titilliumWeb(
                       fontWeight: FontWeight.bold,
-                      fontSize: 10,
+                      fontSize: 9,
                     ),
                   ),
                   Padding(

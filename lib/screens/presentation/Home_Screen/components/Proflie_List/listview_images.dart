@@ -42,16 +42,17 @@ class ListviewDataSreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Appcolors.lightcolorstheme.secondary,
                   ),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(70.r),
-                      border: Border.all(
-                        color: const Color.fromARGB(255, 244, 185, 7),
-                        width: 2,
+                  child: Padding(
+                    padding: const EdgeInsets.all(5.0),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(70.r),
+                        border: Border.all(
+                          color: const Color.fromARGB(255, 244, 185, 7),
+                          width: 2,
+                        ),
                       ),
-                    ),
-                    child: ClipRRect(
-                      child: Image.asset(imagepath, fit: BoxFit.cover),
+                      child: ClipRRect(child: Image.asset(imagepath)),
                     ),
                   ),
                 ),

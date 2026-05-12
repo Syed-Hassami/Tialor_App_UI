@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:tailor_app/screens/Domain/profile_models/profile_model.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
 
 class ClienHeadercontainer extends StatefulWidget {
-  const ClienHeadercontainer({super.key});
+  const ClienHeadercontainer({super.key, required this.item});
+  final ItemsModel item;
 
   @override
   State<ClienHeadercontainer> createState() => _ClienHeadercontainerState();
@@ -28,7 +30,7 @@ class _ClienHeadercontainerState extends State<ClienHeadercontainer> {
                   width: 2.w,
                 ),
               ),
-              child: Image.asset('assets/clientimage.png'),
+              child: Image.asset(widget.item.image),
             ),
             Padding(
               padding: EdgeInsets.only(left: 10.w),
@@ -37,7 +39,7 @@ class _ClienHeadercontainerState extends State<ClienHeadercontainer> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'El Modiste',
+                    widget.item.title,
                     style: GoogleFonts.titilliumWeb(
                       fontWeight: FontWeight.bold,
                       fontSize: 20.sp,

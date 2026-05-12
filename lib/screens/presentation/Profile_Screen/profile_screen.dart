@@ -41,7 +41,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         actions: [
           Image.asset(
             'assets/notifications.png',
-            width: 25.w,
+            width: 30.w,
             fit: BoxFit.cover,
           ),
           SizedBox(width: 5.w),

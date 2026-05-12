@@ -15,7 +15,7 @@ class _PriceDivider extends State<PriceDivider> {
     return Column(
       children: [
         SizedBox(
-          width: 260.w,
+          width: 270.w,
           child: Divider(
             thickness: 2,
             color: Appcolors.lightcolorstheme.secondary,

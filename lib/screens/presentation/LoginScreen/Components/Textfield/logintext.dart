@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
 
 class LogintextField extends StatefulWidget {
   const LogintextField({super.key, required this.hint});
@@ -20,6 +21,7 @@ class _LogintextFieldState extends State<LogintextField> {
         borderRadius: BorderRadius.circular(10.r),
       ),
       child: TextField(
+        cursorColor: Appcolors.lightcolorstheme.surface,
         decoration: InputDecoration(
           contentPadding: EdgeInsets.all(10.w),
           hintText: widget.hint,

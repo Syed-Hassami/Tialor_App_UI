@@ -18,54 +18,74 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  List<ItemsModel> items = [
+    ItemsModel(
+      image: 'assets/profilelistImage01.png',
+      title: 'Rumah Mode Edelweis',
+      rating: 5.0,
+      text02: '',
+      id: '1',
+    ),
+    ItemsModel(
+      image: 'assets/profilelistImage02.png',
+      title: 'El Modiste',
+      rating: 5.0,
+      text02: '',
+      id: '2',
+    ),
+    ItemsModel(
+      image: 'assets/profilelistImage03.png',
+      title: 'Rumah Mode Edelweis',
+      rating: 5.0,
+      text02: '',
+      id: '3',
+    ),
+    ItemsModel(
+      image: 'assets/profilelistImage02.png',
+      title: 'El Modiste',
+      rating: 5.0,
+      text02: '',
+      id: '4',
+    ),
+  ];
+  List<ItemsModel> item01 = [
+    ItemsModel(
+      image: 'assets/design01.png',
+      title: 'Tren Baju Batik Wanita\nUntuk Setelan Kantor',
+      rating: 5.0,
+      text02: '2 bulan yang lalu',
+      id: '1',
+    ),
+    ItemsModel(
+      image: 'assets/design02.png',
+      title: 'Ide Outfit Untuk Kencan \nSama Doi',
+      rating: 5.0,
+      text02: '5 bulan yang lalu',
+      id: '2',
+    ),
+    ItemsModel(
+      image: 'assets/design03.png',
+      title: 'Dari Simple Sampai\nNyentrik, Ini 2022 Tren',
+      rating: 5.0,
+      text02: '7 bulan yang lalu',
+      id: '3',
+    ),
+    ItemsModel(
+      image: 'assets/design02.png',
+      title: 'Ide Outfit Untuk Kencan \nSama Doi',
+      rating: 5.0,
+      text02: '5 bulan yang lalu',
+      id: '4',
+    ),
+  ];
   @override
   Widget build(BuildContext context) {
-    List<ItemsModel> items = [
-      ItemsModel(
-        image: 'assets/profilelistImage01.png',
-        title: 'Rumah Mode Edelweis',
-        rating: 5.0,
-        text02: '',
-      ),
-      ItemsModel(
-        image: 'assets/profilelistImage02.png',
-        title: 'El Modiste',
-        rating: 5.0,
-        text02: '',
-      ),
-      ItemsModel(
-        image: 'assets/profilelistImage03.png',
-        title: 'Rumah Mode Edelweis',
-        rating: 5.0,
-        text02: '',
-      ),
-    ];
-    List<ItemsModel> item01 = [
-      ItemsModel(
-        image: 'assets/design01.png',
-        title: 'Tren Baju Batik Wanita\nUntuk Setelan Kantor',
-        rating: 5.0,
-        text02: '2 bulan yang lalu',
-      ),
-      ItemsModel(
-        image: 'assets/design02.png',
-        title: 'Ide Outfit Untuk Kencan \nSama Doi',
-        rating: 5.0,
-        text02: '5 bulan yang lalu',
-      ),
-      ItemsModel(
-        image: 'assets/design03.png',
-        title: 'Dari Simple Sampai\nNyentrik, Ini 2022 Tren',
-        rating: 5.0,
-        text02: '7 bulan yang lalu',
-      ),
-    ];
     return Scaffold(
       backgroundColor: Appcolors.lightcolorstheme.onSecondary,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: Appcolors.lightcolorstheme.primary,
-        toolbarHeight: 100.h,
+        toolbarHeight: 70.h,
         title: Row(
           children: [
             Stack(
@@ -108,8 +128,12 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         actions: [
-          Image.asset('assets/notifications.png'),
-          SizedBox(width: 5.w),
+          Image.asset(
+            'assets/notifications.png',
+            width: 30.w,
+            fit: BoxFit.cover,
+          ),
+          SizedBox(width: 10.w),
         ],
       ),
       body: SingleChildScrollView(
@@ -119,7 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ConStack(),
             SizedBox(height: 80.h),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 10.w),
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
               child: Column(
                 children: [
                   Row(
@@ -150,7 +174,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 SizedBox(
                   height: 180.h,
                   child: ListView.builder(
-                    padding: EdgeInsets.only(left: 10.w, bottom: 5.h),
+                    padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
                     scrollDirection: Axis.horizontal,
                     itemCount: items.length,
                     itemBuilder: (context, index) {
@@ -162,7 +186,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => ClientProfileScreen(),
+                                builder: (context) =>
+                                    ClientProfileScreen(item: item),
                               ),
                             );
                           },
@@ -178,7 +203,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 SizedBox(height: 20.h),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.w),
+                  padding: EdgeInsets.symmetric(horizontal: 15.w),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -203,11 +228,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 SizedBox(
                   height: 180.h,
                   child: ListView.builder(
-                    padding: EdgeInsets.only(left: 10.w, bottom: 5.h),
+                    padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
                     scrollDirection: Axis.horizontal,
                     itemCount: item01.length,
                     itemBuilder: (context, index) {
-                      // final item = item01[index];
+                      final item = item01[index];
                       return Padding(
                         padding: EdgeInsets.only(right: 10),
                         child: InkWell(
@@ -215,14 +240,23 @@ class _HomeScreenState extends State<HomeScreen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => ProductDetailsScreen(),
+                                builder: (context) =>
+                                    ProductDetailsScreen(item: item),
                               ),
                             );
+                            // CartController.instance.addItem(
+                            //   CartItem(
+                            //     id: item.text02,
+                            //     name: item.title,
+                            //     image: item.image,
+                            //     price: 170.00,
+                            //   ),
+                            // );
                           },
                           child: DesignListScreen(
-                            imagepath: item01[index].image,
-                            text01: item01[index].title,
-                            text02: item01[index].text02,
+                            imagepath: item.image,
+                            text01: item.title,
+                            text02: item.text02,
                           ),
                         ),
                       );

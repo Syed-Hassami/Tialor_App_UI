@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:tailor_app/screens/data/Buttom_Nav_Bar/buttomnavbar.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/screens/data/Resources/Comman_Button/comman_button.dart';
 import 'package:tailor_app/screens/presentation/LoginScreen/login.dart';
@@ -59,7 +60,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         SizedBox(height: 15.h),
                         SignUptextfield(hinttext: 'Residential Address'),
                         SizedBox(height: 50.h),
-                        CommonButton(ontap: () {}, text: 'Create Account'),
+                        CommonButton(
+                          ontap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ButtomNavBar(),
+                              ),
+                            );
+                          },
+                          text: 'Create Account',
+                        ),
                         SizedBox(height: 50.h),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,

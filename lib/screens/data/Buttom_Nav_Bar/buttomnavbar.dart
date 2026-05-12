@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/screens/presentation/Home_Screen/home.dart';
-import 'package:tailor_app/screens/presentation/Product_Details/product_details.dart';
+import 'package:tailor_app/screens/presentation/My_Order/my_order_screen.dart';
 import 'package:tailor_app/screens/presentation/Profile_Screen/profile_screen.dart';
 
 class ButtomNavBar extends StatefulWidget {
@@ -12,7 +13,7 @@ class ButtomNavBar extends StatefulWidget {
 
 class _ButtomNavBar extends State<ButtomNavBar> {
   int selectedindex = 0;
-  List screens = [HomeScreen(), ProductDetailsScreen(), ProfileScreen()];
+  List screens = [HomeScreen(), MyOrderScreen(), ProfileScreen()];
   void Function(int)? onTap(int index) {
     setState(() {
       selectedindex = index;
@@ -34,6 +35,7 @@ class _ButtomNavBar extends State<ButtomNavBar> {
             icon: Image.asset(
               'assets/buttomhomepage.png',
               color: selectedindex == 0 ? Colors.greenAccent : Colors.grey,
+              width: 30.w,
             ),
             label: 'Home',
           ),
@@ -41,6 +43,7 @@ class _ButtomNavBar extends State<ButtomNavBar> {
             icon: Image.asset(
               'assets/buttomtailoring.png',
               color: selectedindex == 1 ? Colors.greenAccent : Colors.grey,
+              width: 40.w,
             ),
             label: 'Order',
           ),
@@ -48,6 +51,7 @@ class _ButtomNavBar extends State<ButtomNavBar> {
             icon: Image.asset(
               'assets/bottomprofil.png',
               color: selectedindex == 2 ? Colors.greenAccent : Colors.grey,
+              width: 30.w,
             ),
             label: 'Profile',
           ),

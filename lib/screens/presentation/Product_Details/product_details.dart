@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:tailor_app/screens/Domain/profile_models/profile_model.dart';
 import 'package:tailor_app/screens/data/Buttom_Nav_Bar/buttomnavbar.dart';
 import 'package:tailor_app/screens/data/Resources/Comman_Button/comman_button.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
@@ -9,7 +10,8 @@ import 'package:tailor_app/screens/presentation/Product_Details/components/Descr
 import 'package:tailor_app/screens/presentation/Product_Details/tiles/Headers_Small_tiles/header_tile.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
-  const ProductDetailsScreen({super.key});
+  const ProductDetailsScreen({super.key, required, required this.item});
+  final ItemsModel item;
 
   @override
   State<ProductDetailsScreen> createState() => _ProductDetailsScreenState();
@@ -58,12 +60,12 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 clipBehavior: Clip.none,
                 children: [
                   Positioned(
-                    top: 40.h,
+                    top: 30.h,
                     left: 0,
                     right: 0,
                     child: Center(
                       child: Container(
-                        height: 240.h,
+                        height: 280.h,
                         width: 200.w,
                         decoration: BoxDecoration(
                           color: Colors.white,
@@ -89,7 +91,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                               child: Container(
                                 decoration: BoxDecoration(),
                                 child: Image.asset(
-                                  'assets/design01.png',
+                                  widget.item.image,
                                   width: 210.w,
                                   fit: BoxFit.fill,
                                 ),
@@ -109,8 +111,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   padding: EdgeInsets.symmetric(
                                     horizontal: 10.w,
                                   ),
-                                  child:
-                                      HeaderSmallTies(), //ye sub text aur icons hai above container k
+                                  child: HeaderSmallTies(
+                                    item: widget.item,
+                                  ), //ye sub text aur icons hai above container k
                                 ),
                               ),
                             ),
@@ -122,7 +125,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 ],
               ),
             ),
-            SizedBox(height: 140.h),
+            SizedBox(height: 170.h),
             Divider(thickness: 1),
             SizedBox(height: 10.h),
             Padding(
@@ -149,7 +152,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               ),
             ),
             DescriptionTiles(), // s main sub description ka data hai //
-            SizedBox(height: 30.h),
+            SizedBox(height: 20.h),
             SizedBox(
               width: 300.w,
               child: CommonButton(
