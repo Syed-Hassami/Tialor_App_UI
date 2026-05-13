@@ -23,6 +23,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     return Scaffold(
       backgroundColor: Appcolors.lightcolorstheme.onSecondary,
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         backgroundColor: Appcolors.lightcolorstheme.primary,
         leading: InkWell(
           onTap: () {

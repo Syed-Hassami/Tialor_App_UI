@@ -31,6 +31,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
     return Scaffold(
       backgroundColor: Appcolors.lightcolorstheme.onSecondary,
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         backgroundColor: Appcolors.lightcolorstheme.primary,
         leading: InkWell(
           onTap: () => Navigator.pop(context),

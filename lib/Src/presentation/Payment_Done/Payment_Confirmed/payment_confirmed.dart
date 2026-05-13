@@ -42,6 +42,7 @@ class _PaymentConfirmed extends State<PaymentConfirmed> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         backgroundColor: Appcolors.lightcolorstheme.primary,
         leading: Image.asset('assets/arrow.png'),
         centerTitle: true,

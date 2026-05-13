@@ -25,6 +25,7 @@ class _LoginScreenState extends State<LoginScreen> {
       backgroundColor: Appcolors.lightcolorstheme.primary,
       appBar: AppBar(
         toolbarHeight: 80.h,
+        scrolledUnderElevation: 0,
         backgroundColor: Appcolors.lightcolorstheme.primary,
         automaticallyImplyLeading: false,
         title: Column(

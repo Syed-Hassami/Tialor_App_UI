@@ -83,6 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: Appcolors.lightcolorstheme.onSecondary,
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
         backgroundColor: Appcolors.lightcolorstheme.primary,
         toolbarHeight: 70.h,

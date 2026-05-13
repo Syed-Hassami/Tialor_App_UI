@@ -19,6 +19,7 @@ class _OtpScreenState extends State<OtpScreen> {
     return Scaffold(
       backgroundColor: Appcolors.lightcolorstheme.primary,
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
         backgroundColor: Appcolors.lightcolorstheme.onError,
       ),

@@ -24,6 +24,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         backgroundColor: Appcolors.lightcolorstheme.primary,
         leading: InkWell(
           onTap: () {

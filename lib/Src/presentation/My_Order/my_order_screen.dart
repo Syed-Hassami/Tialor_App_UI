@@ -24,6 +24,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
     return Scaffold(
       backgroundColor: Appcolors.lightcolorstheme.onSecondary,
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         backgroundColor: Appcolors.lightcolorstheme.primary,
         leading: InkWell(
           onTap: () {

@@ -33,6 +33,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
       backgroundColor: Appcolors.lightcolorstheme.onSecondary,
       appBar: AppBar(
         backgroundColor: Appcolors.lightcolorstheme.primary,
+        scrolledUnderElevation: 0,
         leading: InkWell(
           onTap: () {
             Navigator.pop(context);
@@ -109,7 +110,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                         'Description',
                         style: GoogleFonts.titilliumWeb(
                           fontWeight: FontWeight.bold,
-                          fontSize: 16.sp,
+                          fontSize: 17.sp,
                         ),
                       ),
                       Row(
@@ -119,7 +120,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                             'Forl all your sewing needs',
                             style: GoogleFonts.titilliumWeb(
                               fontWeight: FontWeight.w500,
-                              fontSize: 12.sp,
+                              fontSize: 14.sp,
                             ),
                           ),
                           InkWell(
@@ -154,7 +155,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                         'Arista',
                         style: GoogleFonts.titilliumWeb(
                           fontWeight: FontWeight.w500,
-                          fontSize: 10.sp,
+                          fontSize: 12.sp,
                         ),
                       ),
                       SizedBox(height: 5.h),
@@ -164,7 +165,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                         'Lorem ipsum, atau ringkasnya lipsum, adalah teks standar yang ditempatkan untuk mendemostrasikan elemen grafis atau presentasi visual seperti font, tipografi, dan tata letak',
                         style: GoogleFonts.titilliumWeb(
                           fontWeight: FontWeight.w500,
-                          fontSize: 10.sp,
+                          fontSize: 14.sp,
                         ),
                       ),
                       Row(
@@ -213,7 +214,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                       'Koleksi El Modiste',
                       style: GoogleFonts.titilliumWeb(
                         fontWeight: FontWeight.bold,
-                        fontSize: 16.sp,
+                        fontSize: 17.sp,
                       ),
                     ),
                   ),
