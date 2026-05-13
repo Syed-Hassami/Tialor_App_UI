@@ -17,8 +17,11 @@ class PaymentConfirmed extends StatefulWidget {
 
 class _PaymentConfirmed extends State<PaymentConfirmed> {
   late String currentDate;
+  //  = '${DateTime.now().day}.${DateTime.now().month}.${DateTime.now().year}';//if i dont want to use initState so i will do like this
   late String currentTime;
+  // ='${DateTime.now().hour}:${DateTime.now().minute}:${DateTime.now().second}';//if i dont want to use initState so i will do like this
   late String orderId;
+  // = Random().nextInt(900000000 + 1000000000).toString();//if i dont want to use initState so i will do like this
   @override
   void initState() {
     super.initState();
@@ -31,7 +34,6 @@ class _PaymentConfirmed extends State<PaymentConfirmed> {
         : now.hour;
     String minute = now.minute.toString().padLeft(2, '0');
     String second = now.second.toString().padLeft(2, '0');
-
     currentTime = '$hour:$minute:$second';
     orderId = Random().nextInt(900000000 + 1000000000).toString();
   }
