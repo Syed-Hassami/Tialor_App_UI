@@ -44,128 +44,119 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Column(
-                children: [
-                  Container(
+        child: Column(
+          children: [
+            Stack(
+              children: [
+                Container(height: 300.h),
+                Container(
+                  height: 200.h,
+                  decoration: BoxDecoration(
                     color: Appcolors.lightcolorstheme.primary,
-                    child: Column(
-                      children: [
-                        SizedBox(height: 20.h),
-                        Center(
-                          child: Container(
-                            height: 275.h,
-                            width: 190.w,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(20.r),
-                              boxShadow: [
-                                BoxShadow(
-                                  blurRadius: 3,
-                                  spreadRadius: 2,
-                                  offset: Offset(0, 5),
-                                  color: Colors.grey,
-                                ),
-                              ],
-                            ),
-                            child: Column(
-                              children: [
-                                Expanded(
-                                  flex: 2,
-                                  child: Image.asset(
-                                    widget.item.image,
-                                    width: 210.w,
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                Expanded(
-                                  flex: 1,
-                                  child: Container(
-                                    width: double.infinity,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.vertical(
-                                        bottom: Radius.circular(10.r),
-                                      ),
-                                      color: Colors.white,
-                                    ),
-                                    child: Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 10.w,
-                                      ),
-                                      child: HeaderSmallTies(item: widget.item),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 20.h),
-                      ],
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(50.r),
+                      bottomRight: Radius.circular(50.r),
                     ),
                   ),
+                ),
+                Positioned(
+                  bottom: 20,
+                  left: 0,
+                  right: 0,
+                  child: Center(
+                    child: Container(
+                      height: 260.h,
+                      width: 180.w,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20.r),
+                        boxShadow: [
+                          BoxShadow(
+                            blurRadius: 3,
+                            spreadRadius: 2,
+                            offset: Offset(0, 5),
+                            color: Colors.grey,
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Image.asset(
+                              widget.item.image,
+                              width: 210.w,
+                              fit: BoxFit.fill,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.vertical(
+                                  bottom: Radius.circular(10.r),
+                                ),
+                                color: Colors.white,
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 10.w),
+                                child: HeaderSmallTies(item: widget.item),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
 
-                  // Curved bottom of primary section
+            // SizedBox(height: 120.h),
+            Divider(thickness: 1),
+            SizedBox(height: 10.h),
+
+            Padding(
+              padding: EdgeInsets.only(left: 20.w),
+              child: Row(
+                children: [
                   Container(
-                    height: 50.h,
+                    width: 100.w,
                     decoration: BoxDecoration(
-                      color: Appcolors.lightcolorstheme.primary,
-                      borderRadius: BorderRadius.only(
-                        bottomRight: Radius.circular(50.r),
-                        bottomLeft: Radius.circular(50.r),
+                      borderRadius: BorderRadius.circular(50.r),
+                      border: Border.all(color: Colors.yellow, width: 2.w),
+                    ),
+                    child: Center(
+                      child: Text(
+                        'Description',
+                        style: GoogleFonts.titilliumWeb(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16.sp,
+                        ),
                       ),
                     ),
                   ),
                 ],
               ),
+            ),
 
-              SizedBox(height: 20.h),
-              Divider(thickness: 1),
-              SizedBox(height: 10.h),
+            DescriptionTiles(),
+            SizedBox(height: 20.h),
 
-              Padding(
-                padding: EdgeInsets.only(left: 20.w),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 100.w,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(50.r),
-                        border: Border.all(color: Colors.yellow, width: 2.w),
-                      ),
-                      child: Center(
-                        child: Text(
-                          'Description',
-                          style: GoogleFonts.titilliumWeb(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16.sp,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+            SizedBox(
+              width: 300.w,
+              child: CommonButton(
+                ontap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => MyOrderScreen()),
+                  );
+                },
+                text: 'Order',
               ),
-
-              DescriptionTiles(),
-              SizedBox(height: 20.h),
-
-              SizedBox(
-                width: 300.w,
-                child: CommonButton(
-                  ontap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => MyOrderScreen()),
-                    );
-                  },
-                  text: 'order',
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/screens/Domain/models/Product_Cart.dart/product_cart.dart';
 import 'package:tailor_app/screens/data/Resources/Comman_Button/comman_button.dart';
+import 'package:tailor_app/screens/data/Resources/Progress_Container/progress_container01.dart';
 import 'package:tailor_app/screens/data/Resources/Singleton_Data/singleton.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/screens/data/Resources/Price_&_Divider/price_divider.dart';
@@ -54,7 +55,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
               ),
               child: Align(
                 alignment: Alignment.topCenter,
-                child: Image.asset('assets/progress.png'),
+                child: ProgressContainer01(),
               ),
             ),
             Expanded(

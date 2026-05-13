@@ -36,7 +36,7 @@ class _PriceDivider extends State<PriceDivider> {
             ValueListenableBuilder(
               builder: (context, cart, _) {
                 return Text(
-                  'Rp ${CartController.instance.totalPrice.toStringAsFixed(0)}',
+                  'Rp ${CartController.instance.totalPrice}',
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.bold,
                     fontSize: 14.sp,

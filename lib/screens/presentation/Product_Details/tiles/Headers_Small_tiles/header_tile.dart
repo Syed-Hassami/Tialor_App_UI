@@ -25,14 +25,14 @@ class _HeaderSmallTiesState extends State<HeaderSmallTies> {
           widget.item.title,
           style: GoogleFonts.titilliumWeb(
             fontWeight: FontWeight.bold,
-            fontSize: 12.sp,
+            fontSize: 11.sp,
           ),
         ),
         Text(
           widget.item.text02,
           style: GoogleFonts.titilliumWeb(
             fontWeight: FontWeight.bold,
-            fontSize: 12.sp,
+            fontSize: 11.sp,
           ),
         ),
         Row(

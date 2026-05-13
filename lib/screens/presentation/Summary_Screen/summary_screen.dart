@@ -3,13 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/screens/Domain/models/Product_Cart.dart/product_cart.dart';
 import 'package:tailor_app/screens/data/Resources/Comman_Button/comman_button.dart';
+import 'package:tailor_app/screens/data/Resources/Progress_Container/progress_container02.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/screens/data/Resources/Price_&_Divider/price_divider.dart';
 import 'package:tailor_app/screens/presentation/Payment_Screen/payment_screen.dart';
 
 class SummaryScreen extends StatefulWidget {
-  final List<CartItem> cartItems; // 👈 receive cart items
-  final double totalPrice; // 👈 receive total price
+  final List<CartItem> cartItems; //
+  final double totalPrice; //
 
   const SummaryScreen({
     super.key,
@@ -22,15 +23,13 @@ class SummaryScreen extends StatefulWidget {
 }
 
 class _SummaryScreenState extends State<SummaryScreen> {
-  // service fee 2% of total
   double get serviceFee => widget.totalPrice * 0.02;
-
-  // grand total = total + service fee
   double get grandTotal => widget.totalPrice + serviceFee;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Appcolors.lightcolorstheme.onSecondary,
       appBar: AppBar(
         backgroundColor: Appcolors.lightcolorstheme.primary,
         leading: InkWell(
@@ -66,7 +65,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     top: 20,
                     left: 0,
                     right: 0,
-                    child: Center(child: Image.asset('assets/progress.png')),
+                    child: Center(child: ProgressContainer02()),
                   ),
                   Positioned(
                     top: 120,
@@ -103,8 +102,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 ),
                               ),
                               SizedBox(height: 10.h),
-
-                              // ── Dynamic items list ──
                               ListView.builder(
                                 shrinkWrap: true,
                                 physics: NeverScrollableScrollPhysics(),
@@ -120,7 +117,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                         // item name + quantity
                                         Expanded(
                                           child: Text(
-                                            '${item.name} x${item.quantity}',
+                                            item.name,
                                             style: GoogleFonts.titilliumWeb(
                                               fontWeight: FontWeight.w500,
                                               fontSize: 14.sp,
@@ -129,7 +126,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                         ),
                                         // item total price
                                         Text(
-                                          'Rp${item.totalPrice.toStringAsFixed(0)}',
+                                          'Rp ${item.totalPrice}',
                                           style: GoogleFonts.titilliumWeb(
                                             fontWeight: FontWeight.w600,
                                             fontSize: 14.sp,
@@ -157,7 +154,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                     ),
                                   ),
                                   Text(
-                                    'Rp${widget.totalPrice.toStringAsFixed(0)}',
+                                    'Rp ${widget.totalPrice}',
                                     style: GoogleFonts.titilliumWeb(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 14.sp,
@@ -180,7 +177,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                     ),
                                   ),
                                   Text(
-                                    'Rp${serviceFee.toStringAsFixed(0)}',
+                                    'Rp ${serviceFee.toStringAsFixed(0)}',
                                     style: GoogleFonts.titilliumWeb(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 14.sp,
@@ -189,8 +186,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 ],
                               ),
                               SizedBox(height: 10.h),
-
-                              // ── Grand Total ──
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
@@ -203,7 +198,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                     ),
                                   ),
                                   Text(
-                                    'Rp${grandTotal.toStringAsFixed(0)}',
+                                    'Rp $grandTotal ',
                                     style: GoogleFonts.titilliumWeb(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 14.sp,

@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
-        //main widget which is controll your whole app design
+        //main widget which is controll our whole app design
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           home: Splashscreen(),

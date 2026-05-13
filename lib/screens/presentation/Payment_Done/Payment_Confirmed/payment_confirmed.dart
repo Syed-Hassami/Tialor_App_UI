@@ -1,10 +1,13 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/screens/data/Buttom_Nav_Bar/buttomnavbar.dart';
 import 'package:tailor_app/screens/data/Resources/Comman_Button/comman_button.dart';
+import 'package:tailor_app/screens/data/Resources/Singleton_Data/singleton.dart';
 import 'package:tailor_app/screens/data/Resources/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/screens/presentation/Payment_Done/Components/Done_Button/done_button.dart';
+import 'package:tailor_app/screens/presentation/Payment_Screen/payment_screen.dart';
 
 class PaymentConfirmed extends StatefulWidget {
   const PaymentConfirmed({super.key});
@@ -13,6 +16,26 @@ class PaymentConfirmed extends StatefulWidget {
 }
 
 class _PaymentConfirmed extends State<PaymentConfirmed> {
+  late String currentDate;
+  late String currentTime;
+  late String orderId;
+  @override
+  void initState() {
+    super.initState();
+    DateTime now = DateTime.now();
+    currentDate = '${now.day}.${now.month}.${now.year}';
+    int hour = now.hour > 12
+        ? now.hour - 12
+        : now.hour == 0
+        ? 12
+        : now.hour;
+    String minute = now.minute.toString().padLeft(2, '0');
+    String second = now.second.toString().padLeft(2, '0');
+
+    currentTime = '$hour:$minute:$second';
+    orderId = Random().nextInt(900000000 + 1000000000).toString();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -77,7 +100,7 @@ class _PaymentConfirmed extends State<PaymentConfirmed> {
                               ),
                             ),
                             Text(
-                              '1485156215495612',
+                              orderId,
                               style: GoogleFonts.titilliumWeb(
                                 fontWeight: FontWeight.w500,
                                 fontSize: 14.sp,
@@ -97,7 +120,7 @@ class _PaymentConfirmed extends State<PaymentConfirmed> {
                               ),
                             ),
                             Text(
-                              'Rp 690.000',
+                              'Rp ${CartController.instance.totalPrice}',
                               style: GoogleFonts.titilliumWeb(
                                 fontWeight: FontWeight.w500,
                                 fontSize: 14.sp,
@@ -117,7 +140,7 @@ class _PaymentConfirmed extends State<PaymentConfirmed> {
                               ),
                             ),
                             Text(
-                              '05.07.2024 - 10:29:10',
+                              '$currentDate - $currentTime',
                               style: GoogleFonts.titilliumWeb(
                                 fontWeight: FontWeight.w500,
                                 fontSize: 14.sp,
@@ -198,7 +221,15 @@ class _PaymentConfirmed extends State<PaymentConfirmed> {
                   ),
                 ),
                 SizedBox(height: 70.h),
-                CommonButton(ontap: () {}, text: 'Review'),
+                CommonButton(
+                  ontap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => PaymentScreen()),
+                    );
+                  },
+                  text: 'Review',
+                ),
                 SizedBox(height: 10.h),
                 DoneButton(
                   ontap: () {
