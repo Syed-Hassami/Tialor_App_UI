@@ -48,6 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
       id: '4',
     ),
   ];
+
   List<ItemsModel> item01 = [
     ItemsModel(
       image: 'assets/design01.png',
@@ -78,198 +79,201 @@ class _HomeScreenState extends State<HomeScreen> {
       id: '4',
     ),
   ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Appcolors.lightcolorstheme.onSecondary,
-      appBar: AppBar(
-        scrolledUnderElevation: 0,
-        automaticallyImplyLeading: false,
-        backgroundColor: Appcolors.lightcolorstheme.primary,
-        toolbarHeight: 70.h,
-        title: Row(
-          children: [
-            Stack(
-              clipBehavior: Clip.none,
+      body: CustomScrollView(
+        slivers: [
+          // ── 1. SliverAppBar (replaces AppBar + handles scroll behaviour) ──
+          SliverAppBar(
+            expandedHeight: 100.h,
+            stretch: true,
+            scrolledUnderElevation: 0,
+            automaticallyImplyLeading: false,
+            backgroundColor: Appcolors.lightcolorstheme.primary,
+            // toolbarHeight: 70.h,
+            floating: true, // re-appears as soon as you scroll up
+            snap: true, // snaps fully open (works only with floating: true)
+            pinned: true, // uncomment instead if you want it always visible
+            title: Row(
               children: [
-                Image.asset(
-                  'assets/machineImage.png',
-                  width: 120.w,
-                  height: 95.h,
-                ),
-
-                Positioned(
-                  left: 90,
-                  top: 15,
-                  child: RichText(
-                    text: TextSpan(
-                      children: [
-                        TextSpan(
-                          text: ' CallMe\n',
-                          style: GoogleFonts.abel(
-                            color: Colors.black,
-                            fontSize: 26.sp,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        TextSpan(
-                          text: ' TAILOR',
-                          style: GoogleFonts.changaOne(
-                            color: Colors.black,
-                            fontSize: 26.sp,
-                            fontWeight: FontWeight.w900,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-        actions: [
-          Image.asset(
-            'assets/notifications.png',
-            width: 30.w,
-            fit: BoxFit.cover,
-          ),
-          SizedBox(width: 10.w),
-        ],
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          scrollDirection: Axis.vertical,
-          child: Column(
-            children: [
-              ConStack(),
-              SizedBox(height: 80.h),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 15.w),
-                child: Column(
+                Stack(
+                  clipBehavior: Clip.none,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Penjahit Rekomendasi',
-                          style: GoogleFonts.titilliumWeb(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18.sp,
-                          ),
+                    Image.asset(
+                      'assets/machineImage.png',
+                      width: 120.w,
+                      height: 95.h,
+                    ),
+                    Positioned(
+                      left: 90,
+                      top: 15,
+                      child: RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: ' CallMe\n',
+                              style: GoogleFonts.abel(
+                                color: Colors.black,
+                                fontSize: 26.sp,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            TextSpan(
+                              text: ' TAILOR',
+                              style: GoogleFonts.changaOne(
+                                color: Colors.black,
+                                fontSize: 26.sp,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ],
                         ),
-                        Text(
-                          'Lihat Semua',
-                          style: GoogleFonts.titilliumWeb(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 12.sp,
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   ],
                 ),
+              ],
+            ),
+            actions: [
+              Image.asset(
+                'assets/notifications.png',
+                width: 30.w,
+                fit: BoxFit.cover,
               ),
-              SizedBox(height: 20.h),
-              Column(
+              SizedBox(width: 10.w),
+            ],
+          ),
+
+          // ── 2. ConStack banner ──
+          SliverToBoxAdapter(child: ConStack()),
+
+          SliverToBoxAdapter(child: SizedBox(height: 80.h)),
+
+          // ── 3. "Penjahit Rekomendasi" header ──
+          SliverPadding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            sliver: SliverToBoxAdapter(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  SizedBox(
-                    height: 180.h,
-                    child: ListView.builder(
-                      padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: items.length,
-                      itemBuilder: (context, index) {
-                        final item = items[index];
-                        return Padding(
-                          padding: EdgeInsets.only(right: 10),
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
-                                      ClientProfileScreen(item: item),
-                                ),
-                              );
-                            },
-                            child: ListviewDataSreen(
-                              imagepath: item.image,
-                              text: item.title,
-                              rating: item.rating,
-                            ),
-                          ),
-                        );
-                      },
+                  Text(
+                    'Penjahit Rekomendasi',
+                    style: GoogleFonts.titilliumWeb(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18.sp,
                     ),
                   ),
-                  SizedBox(height: 20.h),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 15.w),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Berita Terkini',
-                          style: GoogleFonts.titilliumWeb(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18.sp,
-                          ),
-                        ),
-                        Text(
-                          'Lihat Semua',
-                          style: GoogleFonts.titilliumWeb(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 12.sp,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: 20.h),
-                  SizedBox(
-                    height: 180.h,
-                    child: ListView.builder(
-                      padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: item01.length,
-                      itemBuilder: (context, index) {
-                        final item = item01[index];
-                        return Padding(
-                          padding: EdgeInsets.only(right: 10),
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
-                                      ProductDetailsScreen(item: item),
-                                ),
-                              );
-                              // CartController.instance.addItem(
-                              //   CartItem(
-                              //     id: item.text02,
-                              //     name: item.title,
-                              //     image: item.image,
-                              //     price: 170.00,
-                              //   ),
-                              // );
-                            },
-                            child: DesignListScreen(
-                              imagepath: item.image,
-                              text01: item.title,
-                              text02: item.text02,
-                            ),
-                          ),
-                        );
-                      },
+                  Text(
+                    'Lihat Semua',
+                    style: GoogleFonts.titilliumWeb(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 12.sp,
                     ),
                   ),
                 ],
               ),
-            ],
+            ),
           ),
-        ),
+          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+
+          // ── 4. Horizontal tailor list ──
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 180.h,
+              child: ListView.builder(
+                padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
+                scrollDirection: Axis.horizontal,
+                itemCount: items.length,
+                itemBuilder: (context, index) {
+                  final item = items[index];
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 10),
+                    child: InkWell(
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => ClientProfileScreen(item: item),
+                        ),
+                      ),
+                      child: ListviewDataSreen(
+                        imagepath: item.image,
+                        text: item.title,
+                        rating: item.rating,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+
+          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+
+          // ── 5. "Berita Terkini" header ──
+          SliverPadding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            sliver: SliverToBoxAdapter(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Berita Terkini',
+                    style: GoogleFonts.titilliumWeb(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18.sp,
+                    ),
+                  ),
+                  Text(
+                    'Lihat Semua',
+                    style: GoogleFonts.titilliumWeb(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 12.sp,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+
+          // ── 6. Horizontal news/design list ──
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 180.h,
+              child: ListView.builder(
+                padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
+                scrollDirection: Axis.horizontal,
+                itemCount: item01.length,
+                itemBuilder: (context, index) {
+                  final item = item01[index];
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 10),
+                    child: InkWell(
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => ProductDetailsScreen(item: item),
+                        ),
+                      ),
+                      child: DesignListScreen(
+                        imagepath: item.image,
+                        text01: item.title,
+                        text02: item.text02,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+
+          // ── 7. Bottom breathing room ──
+          SliverToBoxAdapter(child: SizedBox(height: 30.h)),
+        ],
       ),
     );
   }
