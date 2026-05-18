@@ -63,7 +63,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
               ),
               Expanded(
                 child: Transform.translate(
-                  offset: Offset(0, -40),
+                  offset: Offset(0, -20),
                   child: ValueListenableBuilder(
                     valueListenable: CartController.instance.cartItems,
                     builder: (context, cart, _) {
