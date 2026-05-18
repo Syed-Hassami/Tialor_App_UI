@@ -40,43 +40,49 @@ class _EditprofileScreenState extends State<EditprofileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Appcolors.lightcolorstheme.onSecondary,
-      appBar: AppBar(
-        backgroundColor: Appcolors.lightcolorstheme.primary,
-        leading: InkWell(
-          onTap: () {
-            Navigator.pop(context);
-          },
-          child: Image.asset('assets/arrow.png'),
-        ),
-        centerTitle: true,
-        title: Text(
-          'Profile',
-          style: GoogleFonts.poppins(
-            fontWeight: FontWeight.w600,
-            fontSize: 15.sp,
-            color: Appcolors.lightcolorstheme.secondary,
-          ),
-        ),
-        actions: [
-          InkWell(
-            onTap: () {},
-            child: Image.asset(
-              'assets/profileshare.png',
-              width: 25.w,
-              fit: BoxFit.cover,
-            ),
-          ),
-          SizedBox(width: 10.w),
-        ],
-      ),
-      body: SingleChildScrollView(
-        scrollDirection: Axis.vertical,
-        child: Column(
-          children: [
-            ValueListenableBuilder<File?>(
-              valueListenable: imagePicked,
-              builder: (context, value, child) {
-                return Column(
+      body: ValueListenableBuilder<File?>(
+        valueListenable: imagePicked,
+        builder: (context, value, child) {
+          return CustomScrollView(
+            slivers: [
+              SliverAppBar(
+                flexibleSpace: FlexibleSpaceBar(
+                  stretchModes: [
+                    StretchMode.blurBackground,
+                    StretchMode.zoomBackground,
+                    StretchMode.fadeTitle,
+                  ],
+                ),
+                backgroundColor: Appcolors.lightcolorstheme.primary,
+                leading: InkWell(
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
+                  child: Image.asset('assets/arrow.png'),
+                ),
+                centerTitle: true,
+                title: Text(
+                  'Profile',
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 15.sp,
+                    color: Appcolors.lightcolorstheme.secondary,
+                  ),
+                ),
+                actions: [
+                  InkWell(
+                    onTap: () {},
+                    child: Image.asset(
+                      'assets/profileshare.png',
+                      width: 25.w,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  SizedBox(width: 10.w),
+                ],
+              ),
+              SliverToBoxAdapter(
+                child: Column(
                   children: [
                     value != null
                         ? Stack(
@@ -178,62 +184,63 @@ class _EditprofileScreenState extends State<EditprofileScreen> {
                         ),
                       ),
                     ),
+                    SizedBox(height: 30.h),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 30),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Username',
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 14.sp,
+                            ),
+                          ),
+                          SizedBox(height: 5.h),
+                          ProfileTextfield(hint: 'Ari_SGT'),
+                          SizedBox(height: 15.h),
+                          Text(
+                            'Email I’d',
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 14.sp,
+                            ),
+                          ),
+                          SizedBox(height: 5.h),
+                          ProfileTextfield(hint: 'arisugianto698@gmail.com'),
+                          SizedBox(height: 15.h),
+                          Text(
+                            'Phone Number',
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 14.sp,
+                            ),
+                          ),
+                          SizedBox(height: 5.h),
+                          ProfileTextfield(hint: '+6285279311524'),
+                          SizedBox(height: 15.h),
+                          Text(
+                            'Password',
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 14.sp,
+                            ),
+                          ),
+                          SizedBox(height: 5.h),
+                          ProfileTextfield(hint: 'Password'),
+                          SizedBox(height: 50),
+                          CommonButton(ontap: () {}, text: 'Update'),
+                          SizedBox(height: 50),
+                        ],
+                      ),
+                    ),
                   ],
-                );
-              },
-            ),
-            SizedBox(height: 30.h),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 30),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Username',
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 14.sp,
-                    ),
-                  ),
-                  SizedBox(height: 5.h),
-                  ProfileTextfield(hint: 'Ari_SGT'),
-                  SizedBox(height: 15.h),
-                  Text(
-                    'Email I’d',
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 14.sp,
-                    ),
-                  ),
-                  SizedBox(height: 5.h),
-                  ProfileTextfield(hint: 'arisugianto698@gmail.com'),
-                  SizedBox(height: 15.h),
-                  Text(
-                    'Phone Number',
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 14.sp,
-                    ),
-                  ),
-                  SizedBox(height: 5.h),
-                  ProfileTextfield(hint: '+6285279311524'),
-                  SizedBox(height: 15.h),
-                  Text(
-                    'Password',
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 14.sp,
-                    ),
-                  ),
-                  SizedBox(height: 5.h),
-                  ProfileTextfield(hint: 'Password'),
-                  SizedBox(height: 50),
-                  CommonButton(ontap: () {}, text: 'Update'),
-                ],
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          );
+        },
       ),
     );
   }

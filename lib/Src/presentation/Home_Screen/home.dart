@@ -86,7 +86,6 @@ class _HomeScreenState extends State<HomeScreen> {
       backgroundColor: Appcolors.lightcolorstheme.onSecondary,
       body: CustomScrollView(
         slivers: [
-          // ── 1. SliverAppBar (replaces AppBar + handles scroll behaviour) ──
           SliverAppBar(
             expandedHeight: 100.h,
             stretch: true,
@@ -94,9 +93,8 @@ class _HomeScreenState extends State<HomeScreen> {
             automaticallyImplyLeading: false,
             backgroundColor: Appcolors.lightcolorstheme.primary,
             // toolbarHeight: 70.h,
-            floating: true, // re-appears as soon as you scroll up
-            snap: true, // snaps fully open (works only with floating: true)
-            pinned: true, // uncomment instead if you want it always visible
+            // floating: true,//appbar can move when floating is true
+            // pinned: true, //appbar cannot move when pinned is true
             title: Row(
               children: [
                 Stack(
@@ -146,13 +144,9 @@ class _HomeScreenState extends State<HomeScreen> {
               SizedBox(width: 10.w),
             ],
           ),
-
-          // ── 2. ConStack banner ──
           SliverToBoxAdapter(child: ConStack()),
 
           SliverToBoxAdapter(child: SizedBox(height: 80.h)),
-
-          // ── 3. "Penjahit Rekomendasi" header ──
           SliverPadding(
             padding: EdgeInsets.symmetric(horizontal: 15.w),
             sliver: SliverToBoxAdapter(
@@ -178,8 +172,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-
-          // ── 4. Horizontal tailor list ──
           SliverToBoxAdapter(
             child: SizedBox(
               height: 180.h,
@@ -211,8 +203,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
 
           SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-
-          // ── 5. "Berita Terkini" header ──
           SliverPadding(
             padding: EdgeInsets.symmetric(horizontal: 15.w),
             sliver: SliverToBoxAdapter(
@@ -239,8 +229,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
 
           SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-
-          // ── 6. Horizontal news/design list ──
           SliverToBoxAdapter(
             child: SizedBox(
               height: 180.h,
@@ -270,8 +258,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
-
-          // ── 7. Bottom breathing room ──
           SliverToBoxAdapter(child: SizedBox(height: 30.h)),
         ],
       ),

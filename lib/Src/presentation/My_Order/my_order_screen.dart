@@ -43,70 +43,81 @@ class _MyOrderScreen extends State<MyOrderScreen> {
         ),
       ),
       body: SafeArea(
-        child: Column(
-          children: [
-            Container(
-              height: 120.h,
-              decoration: BoxDecoration(
-                color: Appcolors.lightcolorstheme.primary,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(50.r),
-                  bottomRight: Radius.circular(50.r),
+        child: Container(
+          color: Appcolors.lightcolorstheme.onSecondary,
+          child: Column(
+            children: [
+              Container(
+                height: 120.h,
+                decoration: BoxDecoration(
+                  color: Appcolors.lightcolorstheme.primary,
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(50.r),
+                    bottomRight: Radius.circular(50.r),
+                  ),
+                ),
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: ProgressContainer01(),
                 ),
               ),
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: ProgressContainer01(),
-              ),
-            ),
-            Expanded(
-              child: ValueListenableBuilder(
-                valueListenable: CartController.instance.cartItems,
-                builder: (context, cart, _) {
-                  if (cart.isEmpty) {
-                    return Center(
-                      child: Text(
-                        'No item added yet!',
-                        style: GoogleFonts.poppins(
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    );
-                  }
-                  return ListView.builder(
-                    itemCount: cart.length,
-                    itemBuilder: (context, index) {
-                      final item = cart[index];
-                      return myorderlist(item);
+              Expanded(
+                child: Transform.translate(
+                  offset: Offset(0, -40),
+                  child: ValueListenableBuilder(
+                    valueListenable: CartController.instance.cartItems,
+                    builder: (context, cart, _) {
+                      if (cart.isEmpty) {
+                        return Center(
+                          child: Text(
+                            'No item added yet!',
+                            style: GoogleFonts.poppins(
+                              fontSize: 18.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        );
+                      }
+                      return ListView.builder(
+                        itemCount: cart.length,
+                        itemBuilder: (context, index) {
+                          final item = cart[index];
+                          return myorderlist(item);
+                        },
+                      );
                     },
+                  ),
+                ),
+              ),
+              SizedBox(height: 20.h),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                child: PriceDivider(),
+              ),
+              SizedBox(height: 30.h),
+              CommonButton(
+                ontap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => SummaryScreen(
+                        cartItems: CartController.instance.cartItems.value,
+                        totalPrice: CartController.instance.totalPrice,
+                      ),
+                    ),
                   );
                 },
+                text: 'Order',
               ),
-            ),
-            SizedBox(height: 20.h),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              child: PriceDivider(),
-            ),
-            SizedBox(height: 30.h),
-            CommonButton(
-              ontap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => SummaryScreen(
-                      cartItems: CartController.instance.cartItems.value,
-                      totalPrice: CartController.instance.totalPrice,
-                    ),
-                  ),
-                );
-              },
-              text: 'Order',
-            ),
-            SizedBox(height: 20.h),
-          ],
+              SizedBox(height: 20.h),
+            ],
+          ),
         ),
+        // child: Column(
+        //   children: [
+
+        //   ],
+        // ),
       ),
     );
   }

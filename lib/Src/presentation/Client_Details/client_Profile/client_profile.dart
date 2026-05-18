@@ -229,7 +229,6 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                         TabsScreen(
                           text: 'Pakaian',
                           onTap: () {
-                            ValueNotifier;
                             onselect.value = 0;
                           },
                           ontap: onselect,
@@ -237,7 +236,6 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                         ),
                         TabsScreen(
                           onTap: () {
-                            ValueNotifier;
                             onselect.value = 1;
                           },
                           text: 'Aksesoris',
@@ -246,7 +244,6 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                         ),
                         TabsScreen(
                           onTap: () {
-                            ValueNotifier;
                             onselect.value = 2;
                           },
                           text: 'Bahan',
@@ -255,7 +252,6 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                         ),
                         TabsScreen(
                           onTap: () {
-                            ValueNotifier;
                             onselect.value = 3;
                           },
                           text: 'Wearable',

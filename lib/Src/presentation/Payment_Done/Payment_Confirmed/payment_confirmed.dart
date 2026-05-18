@@ -16,6 +16,21 @@ class PaymentConfirmed extends StatefulWidget {
 }
 
 class _PaymentConfirmed extends State<PaymentConfirmed> {
+  //here is list of month to String type month not int(number).
+  List<String> months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
   late String currentDate;
   //  = '${DateTime.now().day}.${DateTime.now().month}.${DateTime.now().year}';//if i dont want to use initState so i will do like this
   late String currentTime;
@@ -26,7 +41,7 @@ class _PaymentConfirmed extends State<PaymentConfirmed> {
   void initState() {
     super.initState();
     DateTime now = DateTime.now();
-    currentDate = '${now.day}.${now.month}.${now.year}';
+    currentDate = '${now.day} ${months[now.month - 1]} ${now.year}';
     int hour = now.hour > 12
         ? now.hour - 12
         : now.hour == 0

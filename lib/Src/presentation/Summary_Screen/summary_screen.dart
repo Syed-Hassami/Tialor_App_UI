@@ -141,8 +141,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
 
                               Divider(thickness: 2),
                               SizedBox(height: 10.h),
-
-                              // ── Subtotal ──
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
@@ -164,8 +162,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 ],
                               ),
                               SizedBox(height: 10.h),
-
-                              // ── Service Fee ──
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
@@ -178,7 +174,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                     ),
                                   ),
                                   Text(
-                                    'Rp ${serviceFee.toStringAsFixed(0)}',
+                                    'Rp ${serviceFee.toStringAsFixed(2)}',
                                     style: GoogleFonts.titilliumWeb(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 14.sp,
