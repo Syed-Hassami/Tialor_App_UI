@@ -88,7 +88,7 @@ class _HomeScreenState extends State<HomeScreen> {
         slivers: [
           SliverAppBar(
             expandedHeight: 100.h,
-            stretch: true,
+            // stretch: true,
             scrolledUnderElevation: 0,
             automaticallyImplyLeading: false,
             backgroundColor: Appcolors.lightcolorstheme.primary,
@@ -144,7 +144,7 @@ class _HomeScreenState extends State<HomeScreen> {
               SizedBox(width: 10.w),
             ],
           ),
-          SliverToBoxAdapter(child: ConStack()),
+          SliverToBoxAdapter(child: WalletContainer()),
 
           SliverToBoxAdapter(child: SizedBox(height: 80.h)),
           SliverPadding(
@@ -190,7 +190,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           builder: (_) => ClientProfileScreen(item: item),
                         ),
                       ),
-                      child: ListviewDataSreen(
+                      child: ProfileContainer(
                         imagepath: item.image,
                         text: item.title,
                         rating: item.rating,
@@ -247,7 +247,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           builder: (_) => ProductDetailsScreen(item: item),
                         ),
                       ),
-                      child: DesignListScreen(
+                      child: ProductContainer(
                         imagepath: item.image,
                         text01: item.title,
                         text02: item.text02,

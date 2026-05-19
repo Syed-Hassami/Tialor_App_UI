@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/Src/data/Resources/Theme/Light_theme/Colors/colors.dart';
 
-class DesignListScreen extends StatelessWidget {
-  const DesignListScreen({
+class ProductContainer extends StatelessWidget {
+  const ProductContainer({
     super.key,
     required this.imagepath,
     required this.text01,

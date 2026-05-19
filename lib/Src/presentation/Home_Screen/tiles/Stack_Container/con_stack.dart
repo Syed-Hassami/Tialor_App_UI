@@ -4,14 +4,14 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/Src/data/Resources/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/Src/presentation/Home_Screen/tiles/Small_Container/imagetile.dart';
 
-class ConStack extends StatefulWidget {
-  const ConStack({super.key});
+class WalletContainer extends StatefulWidget {
+  const WalletContainer({super.key});
 
   @override
-  State<ConStack> createState() => _ConStackState();
+  State<WalletContainer> createState() => _WalletContainerState();
 }
 
-class _ConStackState extends State<ConStack> {
+class _WalletContainerState extends State<WalletContainer> {
   @override
   Widget build(BuildContext context) {
     return Column(
