@@ -35,15 +35,11 @@ extension Widgetextension on Widget {
       child: this,
     );
   }
-}
 
-extension CenterWidget on Widget {
   Widget center() {
     return Center(child: this);
   }
-}
 
-extension SizeWisget on Widget {
   Widget sizebox(double height, double width) {
     return SizedBox(height: height, width: width, child: this);
   }
