@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tailor_app/Src/data/Resources/Theme/Light_theme/Colors/colors.dart';
+import 'package:tailor_app/Src/data/Common/Theme/Light_theme/Colors/colors.dart';
 
 class Imagetiles extends StatefulWidget {
   const Imagetiles({super.key, required this.child});

@@ -3,9 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/Src/Domain/models/Product_Cart.dart/product_cart.dart';
 import 'package:tailor_app/Src/Domain/profile_models/profile_model.dart';
-import 'package:tailor_app/Src/data/Resources/Singleton_Data/singleton.dart';
-import 'package:tailor_app/Src/data/Resources/plus_minus_container/minus_container.dart';
-import 'package:tailor_app/Src/data/Resources/plus_minus_container/plus_container.dart';
+import 'package:tailor_app/Src/data/Common/Singleton_Data/singleton.dart';
+import 'package:tailor_app/Src/data/Common/plus_minus_container/minus_container.dart';
+import 'package:tailor_app/Src/data/Common/plus_minus_container/plus_container.dart';
 
 class HeaderSmallTies extends StatefulWidget {
   const HeaderSmallTies({super.key, required this.item});

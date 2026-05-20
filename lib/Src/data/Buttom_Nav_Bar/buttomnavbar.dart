@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tailor_app/Src/data/Resources/Theme/Light_theme/Colors/colors.dart';
+import 'package:tailor_app/Src/data/Common/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/Src/presentation/Home_Screen/home.dart';
 import 'package:tailor_app/Src/presentation/My_Order/my_order_screen.dart';
 import 'package:tailor_app/Src/presentation/Profile_Screen/profile_screen.dart';

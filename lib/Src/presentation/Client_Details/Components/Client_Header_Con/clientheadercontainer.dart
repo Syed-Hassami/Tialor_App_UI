@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/Src/Domain/profile_models/profile_model.dart';
-import 'package:tailor_app/Src/data/Resources/Theme/Light_theme/Colors/colors.dart';
+import 'package:tailor_app/Src/data/Common/Theme/Light_theme/Colors/colors.dart';
 
-class ClienHeadercontainer extends StatefulWidget {
-  const ClienHeadercontainer({super.key, required this.item});
+class ProfileHeaderCon extends StatefulWidget {
+  const ProfileHeaderCon({super.key, required this.item});
   final ItemsModel item;
 
   @override
-  State<ClienHeadercontainer> createState() => _ClienHeadercontainerState();
+  State<ProfileHeaderCon> createState() => _ProfileHeaderConState();
 }
 
-class _ClienHeadercontainerState extends State<ClienHeadercontainer> {
+class _ProfileHeaderConState extends State<ProfileHeaderCon> {
   @override
   Widget build(BuildContext context) {
     return Container(

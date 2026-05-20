@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/Src/Domain/profile_models/profile_model.dart';
-import 'package:tailor_app/Src/data/Resources/Theme/Light_theme/Colors/colors.dart';
+import 'package:tailor_app/Src/data/Common/Extensions/extensions.dart';
+import 'package:tailor_app/Src/data/Common/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/Src/presentation/Client_Details/client_Profile/client_profile.dart';
 import 'package:tailor_app/Src/presentation/Home_Screen/components/Design_List/designlist.dart';
 import 'package:tailor_app/Src/presentation/Home_Screen/components/Proflie_List/listview_images.dart';
@@ -147,116 +148,104 @@ class _HomeScreenState extends State<HomeScreen> {
           SliverToBoxAdapter(child: WalletContainer()),
 
           SliverToBoxAdapter(child: SizedBox(height: 80.h)),
-          SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            sliver: SliverToBoxAdapter(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Penjahit Rekomendasi',
-                    style: GoogleFonts.titilliumWeb(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18.sp,
-                    ),
+          SliverToBoxAdapter(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Penjahit Rekomendasi',
+                  style: GoogleFonts.titilliumWeb(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18.sp,
                   ),
-                  Text(
-                    'Lihat Semua',
-                    style: GoogleFonts.titilliumWeb(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 12.sp,
-                    ),
+                ),
+                Text(
+                  'Lihat Semua',
+                  style: GoogleFonts.titilliumWeb(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 12.sp,
                   ),
-                ],
-              ),
-            ),
+                ),
+              ],
+            ).paddingHori(15.w),
           ),
           SliverToBoxAdapter(child: SizedBox(height: 20.h)),
           SliverToBoxAdapter(
-            child: SizedBox(
-              height: 180.h,
-              child: ListView.builder(
-                padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
-                scrollDirection: Axis.horizontal,
-                itemCount: items.length,
-                itemBuilder: (context, index) {
-                  final item = items[index];
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 10),
-                    child: InkWell(
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => ClientProfileScreen(item: item),
-                        ),
-                      ),
-                      child: ProfileContainer(
-                        imagepath: item.image,
-                        text: item.title,
-                        rating: item.rating,
+            child: ListView.builder(
+              padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
+              scrollDirection: Axis.horizontal,
+              itemCount: items.length,
+              itemBuilder: (context, index) {
+                final item = items[index];
+                return Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: InkWell(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => ClientProfileScreen(item: item),
                       ),
                     ),
-                  );
-                },
-              ),
-            ),
-          ),
-
-          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-          SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            sliver: SliverToBoxAdapter(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Berita Terkini',
-                    style: GoogleFonts.titilliumWeb(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18.sp,
+                    child: ProfileContainer(
+                      imagepath: item.image,
+                      text: item.title,
+                      rating: item.rating,
                     ),
                   ),
-                  Text(
-                    'Lihat Semua',
-                    style: GoogleFonts.titilliumWeb(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 12.sp,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+                );
+              },
+            ).sizebox(180.h, 0),
           ),
 
           SliverToBoxAdapter(child: SizedBox(height: 20.h)),
           SliverToBoxAdapter(
-            child: SizedBox(
-              height: 180.h,
-              child: ListView.builder(
-                padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
-                scrollDirection: Axis.horizontal,
-                itemCount: item01.length,
-                itemBuilder: (context, index) {
-                  final item = item01[index];
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 10),
-                    child: InkWell(
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => ProductDetailsScreen(item: item),
-                        ),
-                      ),
-                      child: ProductContainer(
-                        imagepath: item.image,
-                        text01: item.title,
-                        text02: item.text02,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Berita Terkini',
+                  style: GoogleFonts.titilliumWeb(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18.sp,
+                  ),
+                ),
+                Text(
+                  'Lihat Semua',
+                  style: GoogleFonts.titilliumWeb(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 12.sp,
+                  ),
+                ),
+              ],
+            ).paddingHori(15.w),
+          ),
+
+          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+          SliverToBoxAdapter(
+            child: ListView.builder(
+              padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
+              scrollDirection: Axis.horizontal,
+              itemCount: item01.length,
+              itemBuilder: (context, index) {
+                final item = item01[index];
+                return Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: InkWell(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => ProductDetailsScreen(item: item),
                       ),
                     ),
-                  );
-                },
-              ),
-            ),
+                    child: ProductContainer(
+                      imagepath: item.image,
+                      text01: item.title,
+                      text02: item.text02,
+                    ),
+                  ),
+                );
+              },
+            ).sizebox(180.h, 0),
           ),
           SliverToBoxAdapter(child: SizedBox(height: 30.h)),
         ],

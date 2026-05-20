@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:tailor_app/Src/data/Resources/Theme/Light_theme/Colors/colors.dart';
+import 'package:tailor_app/Src/data/Common/Theme/Light_theme/Colors/colors.dart';
 
 class ProductContainer extends StatelessWidget {
   const ProductContainer({

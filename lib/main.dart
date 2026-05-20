@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tailor_app/Src/data/Resources/widget/splashscreen.dart';
+import 'package:tailor_app/Src/data/Common/widget/splashscreen.dart';
 
 void main() {
   runApp(const MyApp());
