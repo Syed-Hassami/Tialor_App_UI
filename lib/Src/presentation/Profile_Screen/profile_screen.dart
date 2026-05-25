@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/Src/data/Buttom_Nav_Bar/buttomnavbar.dart';
+import 'package:tailor_app/Src/data/Common/Extensions/extensions.dart';
 import 'package:tailor_app/Src/data/Common/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/Src/presentation/Profile_Screen/tiles/Profile_Edit_Button/profile_edit_button.dart';
 
@@ -44,10 +45,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             automaticallyImplyLeading: false,
             leading: InkWell(
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => ButtomNavBar()),
-                );
+                context.push(ButtomNavBar());
               },
               child: Image.asset('assets/arrow.png'),
             ),

@@ -210,10 +210,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
             SizedBox(height: 30.h),
             CommonButton(
               ontap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => PaymentScreen()),
-                );
+                context.push(PaymentScreen());
               },
               text: 'Pay Now',
             ),

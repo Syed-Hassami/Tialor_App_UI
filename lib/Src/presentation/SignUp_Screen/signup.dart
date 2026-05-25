@@ -61,12 +61,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       SizedBox(height: 50.h),
                       CommonButton(
                         ontap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => ButtomNavBar(),
-                            ),
-                          );
+                          context.push(ButtomNavBar());
                         },
                         text: 'Create Account',
                       ),
@@ -84,12 +79,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                           InkWell(
                             onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => LoginScreen(),
-                                ),
-                              );
+                              context.push(LoginScreen());
                             },
                             child: Text(
                               '  LOGIN',

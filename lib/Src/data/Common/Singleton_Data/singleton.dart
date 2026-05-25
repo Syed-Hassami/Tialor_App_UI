@@ -5,11 +5,10 @@ class CartController {
   CartController._();
 
   static final CartController instance = CartController._();
-
+//this can inform the cart while changing 
   final ValueNotifier<List<CartItem>> cartItems = ValueNotifier([]);
-
+//this can add data in the list while clicking
   void addItem(CartItem item) {
-    //for adding items
     final currentItems = [...cartItems.value];
     final index = currentItems.indexWhere((element) => element.id == item.id);
     if (index != -1) {
@@ -20,8 +19,8 @@ class CartController {
     cartItems.value = currentItems;
   }
 
+  //for decreasing quantity of an item
   void decreaseItem(String id) {
-    //for decreasing quantity of an item
     final currentItems = [...cartItems.value];
     final index = currentItems.indexWhere((item) => item.id == id);
     if (index != -1) {
@@ -34,6 +33,7 @@ class CartController {
     cartItems.value = currentItems;
   }
 
+  //this can remove item from the list
   void removeItem(String id) {
     //remove item from cart
     final currentItems = [...cartItems.value];
@@ -41,6 +41,7 @@ class CartController {
     cartItems.value = currentItems;
   }
 
+  //this can increase the quantity of the items
   int getQuantity(String id) {
     //how many time item is selected
     final index = cartItems.value.indexWhere((item) => item.id == id);

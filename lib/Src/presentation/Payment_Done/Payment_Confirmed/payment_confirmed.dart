@@ -229,20 +229,14 @@ class _PaymentConfirmed extends State<PaymentConfirmed> {
             SizedBox(height: 70.h),
             CommonButton(
               ontap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => PaymentScreen()),
-                );
+                context.push(PaymentScreen());
               },
               text: 'Review',
             ),
             SizedBox(height: 10.h),
             DoneButton(
               ontap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => ButtomNavBar()),
-                );
+                context.push(ButtomNavBar());
               },
               text: 'Done',
             ),

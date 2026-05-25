@@ -57,10 +57,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
               width: 300.w,
               child: CommonButton(
                 ontap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => MyOrderScreen()),
-                  );
+                  context.push(MyOrderScreen());
                 },
                 text: 'order',
               ),
@@ -78,9 +75,8 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
             pinned: true,
             expandedHeight: 100,
             flexibleSpace: FlexibleSpaceBar(
-              title: Text(
-                "Product Details",
-                style: GoogleFonts.poppins(
+              title: "product Details".capitalfirst().toText(
+                GoogleFonts.poppins(
                   fontWeight: FontWeight.w700,
                   fontSize: 15.sp,
                   color: Appcolors.lightcolorstheme.secondary,
@@ -92,7 +88,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
             scrolledUnderElevation: 0,
             leading: InkWell(
               onTap: () {
-                Navigator.pop(context);
+                context.pop();
               },
               child: Image.asset('assets/arrow.png'),
             ),

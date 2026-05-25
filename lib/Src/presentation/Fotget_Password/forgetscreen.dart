@@ -76,10 +76,7 @@ class _ForgetscreenState extends State<Forgetscreen> {
               SizedBox(height: 40.h),
               CommonButton(
                 ontap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => OtpScreen()),
-                  );
+                  context.push(OtpScreen());
                 },
                 text: 'Continue',
               ),

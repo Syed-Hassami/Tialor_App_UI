@@ -151,10 +151,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   SizedBox(height: 20.h),
                   CommonButton(
                     ontap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => PaymentDone()),
-                      );
+                      context.push(PaymentDone());
                     },
                     text: 'Pay Now',
                   ),

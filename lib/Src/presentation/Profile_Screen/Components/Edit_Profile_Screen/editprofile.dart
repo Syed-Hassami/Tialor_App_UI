@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:tailor_app/Src/data/Common/Comman_Button/comman_button.dart';
+import 'package:tailor_app/Src/data/Common/Extensions/extensions.dart';
 import 'package:tailor_app/Src/data/Common/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/Src/presentation/Profile_Screen/Components/Proflie_Textfield/profile_textfield.dart';
 
@@ -56,7 +57,7 @@ class _EditprofileScreenState extends State<EditprofileScreen> {
                 backgroundColor: Appcolors.lightcolorstheme.primary,
                 leading: InkWell(
                   onTap: () {
-                    Navigator.pop(context);
+                    context.pop();
                   },
                   child: Image.asset('assets/arrow.png'),
                 ),
@@ -149,7 +150,7 @@ class _EditprofileScreenState extends State<EditprofileScreen> {
                                     ListTile(
                                       onTap: () async {
                                         await pickImageFromGallary();
-                                        Navigator.pop(context);
+                                        context.pop();
                                       },
                                       title: Text('Choose Gallary'),
                                       leading: Icon(Icons.image_rounded),
@@ -157,7 +158,7 @@ class _EditprofileScreenState extends State<EditprofileScreen> {
                                     ListTile(
                                       onTap: () async {
                                         await pickImageFromCamera();
-                                        Navigator.pop(context);
+                                        context.pop();
                                       },
                                       title: Text('Choose Camera'),
                                       leading: Icon(Icons.camera_alt),

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:tailor_app/Src/data/Buttom_Nav_Bar/buttomnavbar.dart';
 import 'package:tailor_app/Src/data/Common/Comman_Button/comman_button.dart';
 import 'package:tailor_app/Src/data/Common/Extensions/extensions.dart';
 import 'package:tailor_app/Src/data/Common/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/Src/presentation/Fotget_Password/forgetscreen.dart';
+import 'package:tailor_app/Src/presentation/OTP/otp.dart';
 import 'package:tailor_app/Src/presentation/SignIn_Screen/Components/Forget_Password_Button/forgetpassword.dart';
 import 'package:tailor_app/Src/presentation/SignIn_Screen/Components/Login_Options/options.dart';
 import 'package:tailor_app/Src/presentation/SignIn_Screen/Components/Textfield/logintext.dart';
@@ -173,10 +175,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 InkWell(
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => SignUpScreen()),
-                    );
+                    context.push(SignUpScreen());
                   },
                   child: Text(
                     '  Create account',
@@ -209,17 +208,19 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               ForgetButton(
                 ontap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => Forgetscreen()),
-                  );
+                  context.push(Forgetscreen());
                 },
               ),
             ],
           ),
         ),
         SizedBox(height: 40.h),
-        CommonButton(ontap: () {}, text: 'Login'),
+        CommonButton(
+          ontap: () {
+            context.push(ButtomNavBar());
+          },
+          text: 'Login',
+        ),
       ],
     );
   }
@@ -230,7 +231,12 @@ class _LoginScreenState extends State<LoginScreen> {
         LogintextField(hint: 'Enter Phone Number'),
         SizedBox(height: 5.h),
         SizedBox(height: 40.w),
-        CommonButton(ontap: () {}, text: 'Send OTP'),
+        CommonButton(
+          ontap: () {
+            context.push(OtpScreen());
+          },
+          text: 'Send OTP',
+        ),
       ],
     );
   }

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tailor_app/Src/data/Buttom_Nav_Bar/buttomnavbar.dart';
 import 'package:tailor_app/Src/data/Common/Comman_Button/comman_button.dart';
+import 'package:tailor_app/Src/data/Common/Extensions/extensions.dart';
 import 'package:tailor_app/Src/data/Common/Theme/Light_theme/Colors/colors.dart';
 import 'package:tailor_app/Src/presentation/OTP/Components/OTP_Slots/slots.dart';
 
@@ -122,10 +123,7 @@ class _OtpScreenState extends State<OtpScreen> {
               SizedBox(height: 60.h),
               CommonButton(
                 ontap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => ButtomNavBar()),
-                  );
+                  context.push(ButtomNavBar());
                 },
                 text: 'Submit',
               ),

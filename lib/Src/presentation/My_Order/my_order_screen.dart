@@ -29,7 +29,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
         backgroundColor: Appcolors.lightcolorstheme.primary,
         leading: InkWell(
           onTap: () {
-            Navigator.pop(context);
+            context.pop();
           },
           child: Image.asset('assets/arrow.png'),
         ),
@@ -95,13 +95,10 @@ class _MyOrderScreen extends State<MyOrderScreen> {
               SizedBox(height: 30.h),
               CommonButton(
                 ontap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => SummaryScreen(
-                        cartItems: CartController.instance.cartItems.value,
-                        totalPrice: CartController.instance.totalPrice,
-                      ),
+                  context.push(
+                    SummaryScreen(
+                      cartItems: CartController.instance.cartItems.value,
+                      totalPrice: CartController.instance.totalPrice,
                     ),
                   );
                 },

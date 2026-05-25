@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:tailor_app/Src/data/Common/Extensions/extensions.dart';
 import 'package:tailor_app/Src/data/Common/Theme/Light_theme/Colors/colors.dart';
-import 'package:tailor_app/Src/presentation/Payment_Done/Components/Animated_View/animated_view.dart';
 import 'package:tailor_app/Src/presentation/Payment_Done/Payment_Confirmed/payment_confirmed.dart';
 
 class PaymentDone extends StatefulWidget {
@@ -14,7 +14,7 @@ class _PaymentDone extends State<PaymentDone> {
   @override
   void initState() {
     Future.delayed(Duration(seconds: 5), () {
-      Navigator.pushReplacement(context, createRoute(PaymentConfirmed()));
+      context.pushReplacement(PaymentConfirmed());
     });
     super.initState;
   }

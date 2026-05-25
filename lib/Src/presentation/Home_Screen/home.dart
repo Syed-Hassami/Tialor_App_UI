@@ -85,170 +85,169 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Appcolors.lightcolorstheme.onSecondary,
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            expandedHeight: 100.h,
-            // stretch: true,
-            scrolledUnderElevation: 0,
-            automaticallyImplyLeading: false,
-            backgroundColor: Appcolors.lightcolorstheme.primary,
-            // toolbarHeight: 70.h,
-            // floating: true,//appbar can move when floating is true
-            // pinned: true, //appbar cannot move when pinned is true
-            title: Row(
-              children: [
-                Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Image.asset(
-                      'assets/machineImage.png',
-                      width: 120.w,
-                      height: 95.h,
-                    ),
-                    Positioned(
-                      left: 90,
-                      top: 15,
-                      child: RichText(
-                        text: TextSpan(
-                          children: [
-                            TextSpan(
-                              text: ' CallMe\n',
-                              style: GoogleFonts.abel(
-                                color: Colors.black,
-                                fontSize: 26.sp,
-                                fontWeight: FontWeight.w800,
+      body: NestedScrollView(
+        headerSliverBuilder: (context, innerBoxIsScrolled) {
+          return [
+            SliverAppBar(
+              expandedHeight: 100.h,
+              // stretch: true,
+              scrolledUnderElevation: 0,
+              automaticallyImplyLeading: false,
+              backgroundColor: Appcolors.lightcolorstheme.primary,
+              // toolbarHeight: 70.h,
+              // floating: true,//appbar can move when floating is true
+              // pinned: true, //appbar cannot move when pinned is true
+              title: Row(
+                children: [
+                  Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Image.asset(
+                        'assets/machineImage.png',
+                        width: 120.w,
+                        height: 95.h,
+                      ),
+                      Positioned(
+                        left: 90,
+                        top: 15,
+                        child: RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text: ' CallMe\n',
+                                style: GoogleFonts.abel(
+                                  color: Colors.black,
+                                  fontSize: 26.sp,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
-                            ),
-                            TextSpan(
-                              text: ' TAILOR',
-                              style: GoogleFonts.changaOne(
-                                color: Colors.black,
-                                fontSize: 26.sp,
-                                fontWeight: FontWeight.w900,
+                              TextSpan(
+                                text: ' TAILOR',
+                                style: GoogleFonts.changaOne(
+                                  color: Colors.black,
+                                  fontSize: 26.sp,
+                                  fontWeight: FontWeight.w900,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
+                ],
+              ),
+              actions: [
+                Image.asset(
+                  'assets/notifications.png',
+                  width: 30.w,
+                  fit: BoxFit.cover,
                 ),
+                SizedBox(width: 10.w),
               ],
             ),
-            actions: [
-              Image.asset(
-                'assets/notifications.png',
-                width: 30.w,
-                fit: BoxFit.cover,
+          ];
+        },
+        body: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(child: WalletContainer()),
+            SliverToBoxAdapter(child: SizedBox(height: 80.h)),
+            SliverToBoxAdapter(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Penjahit Rekomendasi',
+                    style: GoogleFonts.titilliumWeb(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18.sp,
+                    ),
+                  ),
+                  Text(
+                    'Lihat Semua',
+                    style: GoogleFonts.titilliumWeb(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 12.sp,
+                    ),
+                  ),
+                ],
+              ).paddingHori(15.w),
+            ),
+            SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+            SliverToBoxAdapter(
+              child: ListView.builder(
+                padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
+                scrollDirection: Axis.horizontal,
+                itemCount: items.length,
+                itemBuilder: (context, index) {
+                  final item = items[index];
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 10),
+                    child: InkWell(
+                      onTap: () {
+                        context.push(ClientProfileScreen(item: item));
+                      },
+                      child: ProfileContainer(
+                        imagepath: item.image,
+                        text: item.title,
+                        rating: item.rating,
+                      ),
+                    ),
+                  );
+                },
+              ).sizebox(180.h, 0),
+            ),
+            SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+            SliverToBoxAdapter(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Berita Terkini',
+                    style: GoogleFonts.titilliumWeb(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18.sp,
+                    ),
+                  ),
+                  Text(
+                    'Lihat Semua',
+                    style: GoogleFonts.titilliumWeb(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 12.sp,
+                    ),
+                  ),
+                ],
+              ).paddingHori(15.w),
+            ),
+            SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+            SliverToBoxAdapter(
+              child: SizedBox(
+                height: 180.h,
+                child: ListView.builder(
+                  padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
+                  scrollDirection: Axis.horizontal,
+                  itemCount: item01.length,
+                  itemBuilder: (context, index) {
+                    final item = item01[index];
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 10),
+                      child: InkWell(
+                        onTap: () =>
+                            context.push(ProductDetailsScreen(item: item)),
+                        child: ProductContainer(
+                          imagepath: item.image,
+                          text01: item.title,
+                          text02: item.text02,
+                        ),
+                      ),
+                    );
+                  },
+                ),
               ),
-              SizedBox(width: 10.w),
-            ],
-          ),
-          SliverToBoxAdapter(child: WalletContainer()),
-
-          SliverToBoxAdapter(child: SizedBox(height: 80.h)),
-          SliverToBoxAdapter(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Penjahit Rekomendasi',
-                  style: GoogleFonts.titilliumWeb(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18.sp,
-                  ),
-                ),
-                Text(
-                  'Lihat Semua',
-                  style: GoogleFonts.titilliumWeb(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 12.sp,
-                  ),
-                ),
-              ],
-            ).paddingHori(15.w),
-          ),
-          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-          SliverToBoxAdapter(
-            child: ListView.builder(
-              padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
-              scrollDirection: Axis.horizontal,
-              itemCount: items.length,
-              itemBuilder: (context, index) {
-                final item = items[index];
-                return Padding(
-                  padding: const EdgeInsets.only(right: 10),
-                  child: InkWell(
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => ClientProfileScreen(item: item),
-                      ),
-                    ),
-                    child: ProfileContainer(
-                      imagepath: item.image,
-                      text: item.title,
-                      rating: item.rating,
-                    ),
-                  ),
-                );
-              },
-            ).sizebox(180.h, 0),
-          ),
-
-          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-          SliverToBoxAdapter(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Berita Terkini',
-                  style: GoogleFonts.titilliumWeb(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18.sp,
-                  ),
-                ),
-                Text(
-                  'Lihat Semua',
-                  style: GoogleFonts.titilliumWeb(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 12.sp,
-                  ),
-                ),
-              ],
-            ).paddingHori(15.w),
-          ),
-
-          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-          SliverToBoxAdapter(
-            child: ListView.builder(
-              padding: EdgeInsets.only(left: 15.w, bottom: 5.h),
-              scrollDirection: Axis.horizontal,
-              itemCount: item01.length,
-              itemBuilder: (context, index) {
-                final item = item01[index];
-                return Padding(
-                  padding: const EdgeInsets.only(right: 10),
-                  child: InkWell(
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => ProductDetailsScreen(item: item),
-                      ),
-                    ),
-                    child: ProductContainer(
-                      imagepath: item.image,
-                      text01: item.title,
-                      text02: item.text02,
-                    ),
-                  ),
-                );
-              },
-            ).sizebox(180.h, 0),
-          ),
-          SliverToBoxAdapter(child: SizedBox(height: 30.h)),
-        ],
+            ),
+            SliverToBoxAdapter(child: SizedBox(height: 30.h)),
+          ],
+        ),
       ),
     );
   }
