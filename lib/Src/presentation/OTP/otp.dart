@@ -107,17 +107,14 @@ class _OtpScreenState extends State<OtpScreen> {
                       color: Colors.grey,
                     ),
                   ),
-                  InkWell(
-                    onTap: () {},
-                    child: Text(
-                      ' Re-send',
-                      style: GoogleFonts.outfit(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                        color: Appcolors.lightcolorstheme.surface,
-                      ),
+                  Text(
+                    ' Re-send',
+                    style: GoogleFonts.outfit(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15,
+                      color: Appcolors.lightcolorstheme.surface,
                     ),
-                  ),
+                  ).inkonTap(() {}),
                 ],
               ),
               SizedBox(height: 60.h),

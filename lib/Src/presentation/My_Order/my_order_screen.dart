@@ -62,34 +62,32 @@ class _MyOrderScreen extends State<MyOrderScreen> {
                   child: ProgressContainer01(),
                 ),
               ),
-              Expanded(
-                child: Transform.translate(
-                  offset: Offset(0, -20),
-                  child: ValueListenableBuilder(
-                    valueListenable: CartController.instance.cartItems,
-                    builder: (context, cart, _) {
-                      if (cart.isEmpty) {
-                        return Center(
-                          child: Text(
-                            'No item added yet!',
-                            style: GoogleFonts.poppins(
-                              fontSize: 18.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
+              Transform.translate(
+                offset: Offset(0, -20),
+                child: ValueListenableBuilder(
+                  valueListenable: CartController.instance.cartItems,
+                  builder: (context, cart, _) {
+                    if (cart.isEmpty) {
+                      return Center(
+                        child: Text(
+                          'No item added yet!',
+                          style: GoogleFonts.poppins(
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.w500,
                           ),
-                        );
-                      }
-                      return ListView.builder(
-                        itemCount: cart.length,
-                        itemBuilder: (context, index) {
-                          final item = cart[index];
-                          return myorderlist(item);
-                        },
+                        ),
                       );
-                    },
-                  ),
+                    }
+                    return ListView.builder(
+                      itemCount: cart.length,
+                      itemBuilder: (context, index) {
+                        final item = cart[index];
+                        return myorderlist(item);
+                      },
+                    );
+                  },
                 ),
-              ),
+              ).expended(),
               SizedBox(height: 20.h),
               PriceDivider().paddingHori(20.w),
               SizedBox(height: 30.h),

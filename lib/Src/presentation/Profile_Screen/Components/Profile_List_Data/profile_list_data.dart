@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:tailor_app/Src/data/Common/Extensions/extensions.dart';
 
 class ProfileListData extends StatefulWidget {
   const ProfileListData({super.key});
@@ -79,16 +80,13 @@ class _ProfileListDataState extends State<ProfileListData> {
           decoration: BoxDecoration(
             color: const Color.fromARGB(255, 218, 210, 210),
           ),
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
-            child: Text(
-              'Tampilan',
-              style: GoogleFonts.poppins(
-                fontWeight: FontWeight.w600,
-                fontSize: 16.sp,
-              ),
+          child: Text(
+            'Tampilan',
+            style: GoogleFonts.poppins(
+              fontWeight: FontWeight.w600,
+              fontSize: 16.sp,
             ),
-          ),
+          ).paddingHori(20.w).paddingVert(10.h),
         ),
         ListTile(
           leading: Image.asset('assets/Tamlisttile01.png'),

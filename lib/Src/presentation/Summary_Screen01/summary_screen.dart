@@ -34,10 +34,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
       appBar: AppBar(
         scrolledUnderElevation: 0,
         backgroundColor: Appcolors.lightcolorstheme.primary,
-        leading: InkWell(
-          onTap: () => Navigator.pop(context),
-          child: Image.asset('assets/arrow.png'),
-        ),
+        leading: Image.asset('assets/arrow.png').inkonTap(() {
+          context.pop();
+        }),
         centerTitle: true,
         title: Text(
           "Summary",
@@ -110,15 +109,13 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     // item name + quantity
-                                    Expanded(
-                                      child: Text(
-                                        item.name,
-                                        style: GoogleFonts.titilliumWeb(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 14.sp,
-                                        ),
+                                    Text(
+                                      item.name,
+                                      style: GoogleFonts.titilliumWeb(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 14.sp,
                                       ),
-                                    ),
+                                    ).expended(),
                                     // item total price
                                     Text(
                                       'Rp ${item.totalPrice}',

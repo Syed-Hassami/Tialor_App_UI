@@ -38,65 +38,57 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 fontSize: 13.sp,
               ),
             ),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 23.w,
-                    vertical: 30.h,
-                  ),
-                  child: Column(
-                    children: [
-                      SignUptextfield(hinttext: 'Enter name'),
-                      SizedBox(height: 15.h),
-                      SignUptextfield(hinttext: 'Enter email'),
-                      SizedBox(height: 15.h),
-                      SignUptextfield(hinttext: 'Enter phone number'),
-                      SizedBox(height: 15.h),
-                      SignUptextfield(hinttext: 'Password'),
-                      SizedBox(height: 15.h),
-                      SignUptextfield(hinttext: 'Enter pan number'),
-                      SizedBox(height: 15.h),
-                      SignUptextfield(hinttext: 'Residential Address'),
-                      SizedBox(height: 50.h),
-                      CommonButton(
-                        ontap: () {
-                          context.push(ButtomNavBar());
-                        },
-                        text: 'Create Account',
-                      ),
-                      SizedBox(height: 50.h),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            'Do you have already have account ?',
-                            style: GoogleFonts.outfit(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 12.sp,
-                              color: Appcolors.lightcolorstheme.surface,
-                            ),
+            SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 23.w, vertical: 30.h),
+                child: Column(
+                  children: [
+                    SignUptextfield(hinttext: 'Enter name'),
+                    SizedBox(height: 15.h),
+                    SignUptextfield(hinttext: 'Enter email'),
+                    SizedBox(height: 15.h),
+                    SignUptextfield(hinttext: 'Enter phone number'),
+                    SizedBox(height: 15.h),
+                    SignUptextfield(hinttext: 'Password'),
+                    SizedBox(height: 15.h),
+                    SignUptextfield(hinttext: 'Enter pan number'),
+                    SizedBox(height: 15.h),
+                    SignUptextfield(hinttext: 'Residential Address'),
+                    SizedBox(height: 50.h),
+                    CommonButton(
+                      ontap: () {
+                        context.push(ButtomNavBar());
+                      },
+                      text: 'Create Account',
+                    ),
+                    SizedBox(height: 50.h),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Do you have already have account ?',
+                          style: GoogleFonts.outfit(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 12.sp,
+                            color: Appcolors.lightcolorstheme.surface,
                           ),
-                          InkWell(
-                            onTap: () {
-                              context.push(LoginScreen());
-                            },
-                            child: Text(
-                              '  LOGIN',
-                              style: GoogleFonts.outfit(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 12.sp,
-                                color: Appcolors.lightcolorstheme.surface,
-                              ),
-                            ),
+                        ),
+                        Text(
+                          '  LOGIN',
+                          style: GoogleFonts.outfit(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12.sp,
+                            color: Appcolors.lightcolorstheme.surface,
                           ),
-                        ],
-                      ),
-                    ],
-                  ),
+                        ).inkonTap(() {
+                          context.push(LoginScreen());
+                        }),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-            ),
+            ).expended(),
           ],
         ).paddingHori(10.w).paddingVert(10.h),
       ),

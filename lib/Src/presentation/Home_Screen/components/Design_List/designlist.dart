@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:tailor_app/Src/data/Common/Extensions/extensions.dart';
 import 'package:tailor_app/Src/data/Common/Theme/Light_theme/Colors/colors.dart';
 
 class ProductContainer extends StatelessWidget {
@@ -33,68 +34,60 @@ class ProductContainer extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Expanded(
-            flex: 2,
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(10.r)),
-              ),
-              child: Image.asset(imagepath, width: 130, fit: BoxFit.fill),
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(10.r)),
             ),
-          ),
-          Expanded(
-            flex: 1,
-            child: Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.vertical(
-                  bottom: Radius.circular(10),
+            child: Image.asset(imagepath, width: 130, fit: BoxFit.fill),
+          ).expendedflex(2),
+          Container(
+            width: double.infinity,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.vertical(bottom: Radius.circular(10)),
+              border: Border.all(color: Colors.grey),
+              color: Colors.white,
+            ),
+            child: Column(
+              children: [
+                Text(
+                  text01,
+                  style: GoogleFonts.titilliumWeb(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 9,
+                  ),
                 ),
-                border: Border.all(color: Colors.grey),
-                color: Colors.white,
-              ),
-              child: Column(
-                children: [
-                  Text(
-                    text01,
-                    style: GoogleFonts.titilliumWeb(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 9,
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
-                    child: Row(
-                      children: [
-                        Text(
-                          'News',
-                          style: GoogleFonts.titilliumWeb(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 10.sp,
-                            color: const Color.fromARGB(255, 228, 179, 2),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 10),
+                  child: Row(
                     children: [
-                      Icon(Icons.access_time_rounded, size: 14),
-                      SizedBox(width: 5.w),
                       Text(
-                        text02,
+                        'News',
                         style: GoogleFonts.titilliumWeb(
                           fontWeight: FontWeight.w600,
-                          fontSize: 9.sp,
+                          fontSize: 10.sp,
+                          color: const Color.fromARGB(255, 228, 179, 2),
                         ),
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.access_time_rounded, size: 14),
+                    SizedBox(width: 5.w),
+                    Text(
+                      text02,
+                      style: GoogleFonts.titilliumWeb(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 9.sp,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
-          ),
+          ).expendedflex(1),
         ],
       ),
     );

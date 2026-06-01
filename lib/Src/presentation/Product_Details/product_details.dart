@@ -79,30 +79,24 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     ),
                     child: Column(
                       children: [
-                        Expanded(
-                          flex: 2,
-                          child: Image.asset(
-                            widget.item.image,
-                            width: 210.w,
-                            fit: BoxFit.fill,
-                          ),
-                        ),
-                        Expanded(
-                          flex: 1,
-                          child: Container(
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.vertical(
-                                bottom: Radius.circular(10.r),
-                              ),
-                              color: Colors.white,
+                        Image.asset(
+                          widget.item.image,
+                          width: 210.w,
+                          fit: BoxFit.fill,
+                        ).expendedflex(2),
+                        Container(
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.vertical(
+                              bottom: Radius.circular(10.r),
                             ),
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 10.w),
-                              child: HeaderSmallTies(item: widget.item),
-                            ),
+                            color: Colors.white,
                           ),
-                        ),
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 10.w),
+                            child: HeaderSmallTies(item: widget.item),
+                          ),
+                        ).expendedflex(1),
                       ],
                     ),
                   ).center(),

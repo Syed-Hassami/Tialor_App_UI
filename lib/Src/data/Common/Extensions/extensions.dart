@@ -47,23 +47,23 @@ extension Widgetextension on Widget {
 }
 
 //for any kind of ontap function we can do like this
-extension Gestureextension on Widget {
-  Widget onTap(VoidCallback action) {
-    return GestureDetector(onTap: action, child: this);
-  }
+// extension Gestureextension on Widget {
+//   Widget onTap(VoidCallback action) {
+//     return GestureDetector(onTap: action, child: this);
+//   }
 
-  Widget onDubleTap(VoidCallback action) {
-    return GestureDetector(onDoubleTap: action, child: this);
-  }
+//   Widget onDubleTap(VoidCallback action) {
+//     return GestureDetector(onDoubleTap: action, child: this);
+//   }
 
-  Widget onLongPress(VoidCallback action) {
-    return GestureDetector(onLongPress: action, child: this);
-  }
-}
+//   Widget onLongPress(VoidCallback action) {
+//     return GestureDetector(onLongPress: action, child: this);
+//   }
+// }
 
-//same as the above but just chnage the name function
+//same as the above but just change the name function
 extension Inkextension on Widget {
-  Widget onTap(VoidCallback action) {
+  Widget inkonTap(VoidCallback action) {
     return InkWell(onTap: action, child: this);
   }
 }
@@ -81,10 +81,10 @@ extension Capitalwords on String {
   }
 }
 
-//how to use extension for int datatype
-// extension Numbering on int{
-//   int numb(){
-//     return in
+//why this is wrong approach?
+// extension TimeDate on String {
+//   String currentDtime(DateTime string) {
+//     return DateFormat.yMMMMEEEEd().format(string);
 //   }
 // }
 //why this is correct ?
@@ -94,35 +94,29 @@ extension TimeAndDate on DateTime {
   }
 }
 
-//why this is wrong approach?
-extension TimeDate on String {
-  String currentDtime(DateTime string) {
-    return DateFormat.yMMMMEEEEd().format(string);
-  }
-}
-
-extension Abd on Widget {
-  Widget paddingH(double value) {
-    return Padding(
-      padding: EdgeInsetsGeometry.symmetric(horizontal: value),
-      child: this,
-    );
-  }
-}
-
 extension PushNavigation on BuildContext {
   void push(Widget page) =>
       Navigator.of(this).push(MaterialPageRoute(builder: (_) => page));
-}
-
-extension PopNavigation on BuildContext {
   void pop() {
     Navigator.of(this).pop();
   }
-}
 
-extension PushReplacement on BuildContext {
   void pushReplacement(Widget page) {
     Navigator.of(this).pushReplacement(MaterialPageRoute(builder: (_) => page));
+  }
+}
+// extension MediaQuerry on BuildContext {
+//   double screenwidth(double width) {
+//     return MediaQuery.of(this).size.width * width;
+//   }
+// }
+
+extension ExpendedExtension on Widget {
+  Widget expended() {
+    return Expanded(child: this);
+  }
+
+  Widget expendedflex(int flex) {
+    return Expanded(flex: flex, child: this);
   }
 }

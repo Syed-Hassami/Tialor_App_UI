@@ -80,49 +80,46 @@ class _LoginScreenState extends State<LoginScreen> {
         scrollDirection: Axis.vertical,
         child: Column(
           children: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 5.w),
-              child: Stack(
-                children: [
-                  Container(
-                    height: 170.h,
-                    decoration: BoxDecoration(
-                      image: DecorationImage(
-                        scale: 0.5,
-                        image: AssetImage('assets/machineImage.png'),
-                        fit: BoxFit.fitHeight,
-                      ),
+            Stack(
+              children: [
+                Container(
+                  height: 170.h,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      scale: 0.5,
+                      image: AssetImage('assets/machineImage.png'),
+                      fit: BoxFit.fitHeight,
                     ),
                   ),
-                  Positioned(
-                    right: 29,
-                    top: 90,
-                    child: RichText(
-                      text: TextSpan(
-                        children: [
-                          TextSpan(
-                            text: ' CallMe\n',
-                            style: GoogleFonts.abel(
-                              color: Colors.black,
-                              fontSize: 20.sp,
-                              fontWeight: FontWeight.w800,
-                            ),
+                ),
+                Positioned(
+                  right: 29,
+                  top: 90,
+                  child: RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: ' CallMe\n',
+                          style: GoogleFonts.abel(
+                            color: Colors.black,
+                            fontSize: 20.sp,
+                            fontWeight: FontWeight.w800,
                           ),
-                          TextSpan(
-                            text: ' TAILOR',
-                            style: GoogleFonts.changaOne(
-                              color: Colors.black,
-                              fontSize: 30.sp,
-                              fontWeight: FontWeight.w900,
-                            ),
+                        ),
+                        TextSpan(
+                          text: ' TAILOR',
+                          style: GoogleFonts.changaOne(
+                            color: Colors.black,
+                            fontSize: 30.sp,
+                            fontWeight: FontWeight.w900,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
-            ),
+                ),
+              ],
+            ).paddingHori(5.w),
             LoginOption(notifier: selectedoption),
             SizedBox(height: 30.h),
             ValueListenableBuilder(
@@ -135,7 +132,7 @@ class _LoginScreenState extends State<LoginScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Expanded(child: Divider(thickness: 1.w)),
+                Divider(thickness: 1.w).expended(),
                 Text(
                   ' Or SignUp with ',
                   style: GoogleFonts.outfit(
@@ -144,7 +141,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     color: Colors.grey,
                   ),
                 ),
-                Expanded(child: Divider(thickness: 1)),
+                Divider(thickness: 1).expended(),
               ],
             ).paddingHori(40.w).paddingVert(10.h),
             SizedBox(height: 20.h),
@@ -173,19 +170,16 @@ class _LoginScreenState extends State<LoginScreen> {
                     color: Colors.grey,
                   ),
                 ),
-                InkWell(
-                  onTap: () {
-                    context.push(SignUpScreen());
-                  },
-                  child: Text(
-                    '  Create account',
-                    style: GoogleFonts.outfit(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 12,
-                      color: Appcolors.lightcolorstheme.surface,
-                    ),
+                Text(
+                  '  Create account',
+                  style: GoogleFonts.outfit(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12,
+                    color: Appcolors.lightcolorstheme.surface,
                   ),
-                ),
+                ).inkonTap(() {
+                  context.push(SignUpScreen());
+                }),
               ],
             ),
           ],
@@ -201,19 +195,16 @@ class _LoginScreenState extends State<LoginScreen> {
         SizedBox(height: 15.h),
         LogintextField(hint: 'Password'),
         SizedBox(height: 5.h),
-        Padding(
-          padding: EdgeInsets.only(right: 20),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              ForgetButton(
-                ontap: () {
-                  context.push(Forgetscreen());
-                },
-              ),
-            ],
-          ),
-        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            ForgetButton(
+              ontap: () {
+                context.push(Forgetscreen());
+              },
+            ),
+          ],
+        ).paddingOnly(right: 20),
         SizedBox(height: 40.h),
         CommonButton(
           ontap: () {

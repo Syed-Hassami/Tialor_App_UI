@@ -84,12 +84,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         bottom: 20,
                         left: 0,
                         right: 0,
-                        child: Center(
-                          child: Image.asset(
-                            'assets/profileImage.png',
-                            height: 110,
-                          ),
-                        ),
+                        child: Image.asset(
+                          'assets/profileImage.png',
+                          height: 110,
+                        ).center(),
                       ),
                     ],
                   ),
@@ -113,19 +111,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     decoration: BoxDecoration(
                       color: const Color.fromARGB(181, 244, 244, 244),
                     ),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 20.w,
-                        vertical: 10.h,
+                    child: Text(
+                      'Akun',
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16.sp,
                       ),
-                      child: Text(
-                        'Akun',
-                        style: GoogleFonts.poppins(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16.sp,
-                        ),
-                      ),
-                    ),
+                    ).paddingHori(20.w).paddingVert(10.h),
                   ),
                   ListTile(
                     onTap: () {},
@@ -190,19 +182,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     decoration: BoxDecoration(
                       color: const Color.fromARGB(181, 244, 244, 244),
                     ),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 20.w,
-                        vertical: 10.h,
+                    child: Text(
+                      'Tampilan',
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16.sp,
                       ),
-                      child: Text(
-                        'Tampilan',
-                        style: GoogleFonts.poppins(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16.sp,
-                        ),
-                      ),
-                    ),
+                    ).paddingHori(20.w).paddingVert(10.h),
                   ),
                   ListTile(
                     onTap: () {},
@@ -252,19 +238,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     decoration: BoxDecoration(
                       color: const Color.fromARGB(181, 244, 244, 244),
                     ),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 20.w,
-                        vertical: 10.h,
+                    child: Text(
+                      'Dukungan',
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16.sp,
                       ),
-                      child: Text(
-                        'Dukungan',
-                        style: GoogleFonts.poppins(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16.sp,
-                        ),
-                      ),
-                    ),
+                    ).paddingHori(20.w).paddingVert(10.h),
                   ),
                   ListTile(
                     onTap: () {},

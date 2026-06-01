@@ -27,12 +27,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
       appBar: AppBar(
         scrolledUnderElevation: 0,
         backgroundColor: Appcolors.lightcolorstheme.primary,
-        leading: InkWell(
-          onTap: () {
-            Navigator.pop(context);
-          },
-          child: Image.asset('assets/arrow.png'),
-        ),
+        leading: Image.asset('assets/arrow.png').inkonTap(() {
+          context.pop();
+        }),
         centerTitle: true,
         title: Text(
           "Summary",
