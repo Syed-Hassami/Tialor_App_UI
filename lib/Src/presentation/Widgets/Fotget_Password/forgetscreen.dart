@@ -1,0 +1,83 @@
+import 'package:go_router/go_router.dart';
+import 'package:tailor_app/Src/App/util/Imports/imports.dart';
+
+class Forgetscreen extends StatefulWidget {
+  const Forgetscreen({super.key});
+
+  @override
+  State<Forgetscreen> createState() => _ForgetscreenState();
+}
+
+class _ForgetscreenState extends State<Forgetscreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Appcolors.lightcolorstheme.primary,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          scrollDirection: Axis.vertical,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 230.h,
+                child: Image.asset('assets/bigimage.png', width: 300.w),
+              ),
+              Row(
+                children: [
+                  RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: 'Forget\n',
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 24.sp,
+                            color: Appcolors.lightcolorstheme.surface,
+                          ),
+                        ),
+                        TextSpan(
+                          text: 'Password ?\n',
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 24.sp,
+                            color: Appcolors.lightcolorstheme.surface,
+                          ),
+                        ),
+                        TextSpan(
+                          text: '\n',
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 17.sp,
+                          ),
+                        ),
+                        TextSpan(
+                          text:
+                              'Don’t worry ! It happens. Please enter the phone\nnumber we will send the OTP in this phone number.',
+                          style: GoogleFonts.outfit(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 14.sp,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 40.h),
+              SignUptextfield(hinttext: 'Enter Phone Number'),
+              SizedBox(height: 40.h),
+              CommonButton(
+                ontap: () {
+                  context.push(Approuter.otp);
+                },
+                text: 'Continue',
+              ),
+            ],
+          ).paddingAll(20),
+        ),
+      ),
+    );
+  }
+}
