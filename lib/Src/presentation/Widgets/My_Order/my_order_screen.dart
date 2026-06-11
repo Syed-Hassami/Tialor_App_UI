@@ -127,7 +127,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
             ),
           ),
           child: Container(
-            height: 100.h,
+            height: 90.h,
             decoration: BoxDecoration(
               color: Appcolors.lightcolorstheme.onSecondary,
               borderRadius: BorderRadius.circular(20.r),
@@ -158,7 +158,7 @@ class _MyOrderScreen extends State<MyOrderScreen> {
                       item.name,
                       style: GoogleFonts.titilliumWeb(
                         fontWeight: FontWeight.bold,
-                        fontSize: 15.sp,
+                        fontSize: 14.sp,
                       ),
                     ),
                     Text(
@@ -223,10 +223,10 @@ class _MyOrderScreen extends State<MyOrderScreen> {
                   ],
                 ),
               ],
-            ),
-          ),
+            )
+          ).paddingOnly(bottom: 10),
         ),
       ],
-    ).paddingHori(20.w).paddingVert(10.h);
+    ).paddingHori(20.w);
   }
 }

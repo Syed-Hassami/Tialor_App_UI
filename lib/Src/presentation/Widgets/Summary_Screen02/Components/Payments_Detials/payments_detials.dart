@@ -59,7 +59,7 @@ class _PaymentsCommonTextfieldState extends State<PaymentsCommonTextfield> {
               ),
               SizedBox(width: 10.w),
               SizedBox(
-                width: 265.w,
+                width: 250.w,
                 child: TextField(
                   cursorColor: Appcolors.lightcolorstheme.secondary,
                   decoration: InputDecoration(
@@ -76,6 +76,6 @@ class _PaymentsCommonTextfieldState extends State<PaymentsCommonTextfield> {
           ),
         ),
       ],
-    ).paddingHori(30.w);
+    ).paddingHori(25.w);
   }
 }

@@ -1,7 +1,7 @@
 import 'package:tailor_app/Src/App/util/Imports/imports.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
-  const ProductDetailsScreen({super.key, required, required this.item});
+  const ProductDetailsScreen({super.key, required this.item});
   final ItemsModel item;
 
   @override
@@ -37,9 +37,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           children: [
             Stack(
               children: [
-                Container(height: 300.h),
+                Container(height: 260.h),
                 Container(
-                  height: 200.h,
+                  height: 180.h,
                   decoration: BoxDecoration(
                     color: Appcolors.lightcolorstheme.primary,
                     borderRadius: BorderRadius.only(
@@ -51,8 +51,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 Transform.translate(
                   offset: Offset(0, 40),
                   child: Container(
-                    height: 240.h,
-                    width: 180.w,
+                    height: 220.h,
+                    width: 170.w,
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20.r),
@@ -80,10 +80,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             ),
                             color: Colors.white,
                           ),
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 10.w),
-                            child: HeaderSmallTies(item: widget.item),
-                          ),
+                          child: HeaderSmallTies(
+                            item: widget.item,
+                          ).paddingHori(10.w),
                         ).expendedflex(1),
                       ],
                     ),
@@ -93,7 +92,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             ),
             Divider(thickness: 1),
             SizedBox(height: 5.h),
-
             Row(
               children: [
                 Container(
@@ -112,8 +110,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 ),
               ],
             ).paddingOnly(left: 20),
+
             DescriptionTiles(),
-            SizedBox(height: 20.h),
             SizedBox(
               width: 300.w,
               child: CommonButton(

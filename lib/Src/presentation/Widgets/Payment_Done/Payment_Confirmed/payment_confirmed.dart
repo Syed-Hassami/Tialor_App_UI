@@ -226,7 +226,7 @@ class _PaymentConfirmed extends State<PaymentConfirmed> {
                 fontSize: 14.sp,
               ),
             ),
-            SizedBox(height: 70.h),
+            SizedBox(height: 30.h),
             CommonButton(
               ontap: () {
                 context.pushto(PaymentScreen());

@@ -76,7 +76,6 @@ class _HeaderSmallTiesState extends State<HeaderSmallTies> {
             SizedBox(width: 3),
             PlusContainer(
               onTap: () {
-                print('button cliked');
                 CartController.instance.addItem(
                   CartItem(
                     id: widget.item.id.toString(),
